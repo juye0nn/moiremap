@@ -3,6 +3,7 @@ Train the U-Net on simulated disordered moire images.
 
     python scripts/train_unet.py --n-train 2500 --epochs 16                       # image only
     python scripts/train_unet.py --hybrid --out results/hybrid.pt              # image + GPA maps
+    python scripts/train_unet.py --hybrid --residual --out results/hybrid_res.pt   # GPA + learned correction
 
 Loss: MSE warm-up (stable means), then heteroscedastic Gaussian NLL (learns
 per-pixel uncertainty). Checkpoints every epoch to results/unet.pt.
@@ -26,6 +27,7 @@ if __name__ == "__main__":
     ap.add_argument("--bs", type=int, default=16)
     ap.add_argument("--out", default="results/unet.pt")
     ap.add_argument("--hybrid", action="store_true", help="add GPA maps as input channels")
+    ap.add_argument("--residual", action="store_true", help="hybrid: predict a correction to GPA")
     args = ap.parse_args()
 
     t0 = time.time()
@@ -37,7 +39,7 @@ if __name__ == "__main__":
     X, Y, Xv, Yv = map(torch.tensor, (X, norm(Y), Xv, norm(Yv)))
     print(f"data: {len(X)} train / {len(Xv)} val in {time.time()-t0:.0f}s", flush=True)
 
-    model = MoireUNet(in_ch=5 if args.hybrid else 1)
+    model = MoireUNet(in_ch=5 if args.hybrid else 1, residual=args.residual)
     opt = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-4)
     steps = args.epochs * (len(X) // args.bs)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=2e-3, total_steps=steps, pct_start=0.1)

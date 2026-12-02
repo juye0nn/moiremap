@@ -1,0 +1,18 @@
+data: 2500 train / 200 val in 39s
+epoch  1 [81s] loss 0.2488  val MAE: twist 0.0533 deg, exx 0.1003%, eyy 0.0885%, exy 0.0707%
+epoch  2 [79s] loss 0.1228  val MAE: twist 0.0362 deg, exx 0.0669%, eyy 0.0615%, exy 0.0410%
+epoch  3 [79s] loss 0.0977  val MAE: twist 0.0342 deg, exx 0.0513%, eyy 0.0523%, exy 0.0426%
+epoch  4 [79s] loss 0.0531  val MAE: twist 0.0245 deg, exx 0.0505%, eyy 0.0471%, exy 0.0308%
+epoch  5 [81s] loss -0.7864  val MAE: twist 0.0244 deg, exx 0.0435%, eyy 0.0485%, exy 0.0364%
+epoch  6 [80s] loss -1.2833  val MAE: twist 0.0199 deg, exx 0.0405%, eyy 0.0414%, exy 0.0269%
+epoch  7 [81s] loss -1.1440  val MAE: twist 0.0201 deg, exx 0.0375%, eyy 0.0371%, exy 0.0279%
+epoch  8 [80s] loss -1.2321  val MAE: twist 0.0178 deg, exx 0.0351%, eyy 0.0399%, exy 0.0247%
+epoch  9 [80s] loss -1.3882  val MAE: twist 0.0161 deg, exx 0.0345%, eyy 0.0339%, exy 0.0237%
+epoch 10 [80s] loss -1.4617  val MAE: twist 0.0162 deg, exx 0.0325%, eyy 0.0323%, exy 0.0234%
+epoch 11 [87s] loss -1.5624  val MAE: twist 0.0147 deg, exx 0.0321%, eyy 0.0312%, exy 0.0223%
+epoch 12 [84s] loss -1.3414  val MAE: twist 0.0138 deg, exx 0.0309%, eyy 0.0292%, exy 0.0207%
+epoch 13 [84s] loss -1.5577  val MAE: twist 0.0140 deg, exx 0.0293%, eyy 0.0293%, exy 0.0205%
+epoch 14 [83s] loss -1.6193  val MAE: twist 0.0136 deg, exx 0.0294%, eyy 0.0279%, exy 0.0203%
+epoch 15 [81s] loss -1.5048  val MAE: twist 0.0133 deg, exx 0.0287%, eyy 0.0277%, exy 0.0199%
+epoch 16 [83s] loss -1.4646  val MAE: twist 0.0132 deg, exx 0.0286%, eyy 0.0276%, exy 0.0198%
+done

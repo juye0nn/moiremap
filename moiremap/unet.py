@@ -10,9 +10,10 @@ def block(i, o):
 
 
 class MoireUNet(nn.Module):
-    def __init__(self, c=16, n_out=4, in_ch=1):
+    def __init__(self, c=16, n_out=4, in_ch=1, residual=False):
         super().__init__()
         self.n_out = n_out
+        self.residual = residual   # predict a correction to the GPA input channels
         self.e1, self.e2, self.e3 = block(in_ch, c), block(c, 2 * c), block(2 * c, 4 * c)
         self.mid = block(4 * c, 8 * c)
         self.pool = nn.MaxPool2d(2)
@@ -29,6 +30,8 @@ class MoireUNet(nn.Module):
         d1 = self.d1(torch.cat([self.u1(d2), e1], 1))
         out = self.head(d1)
         mu, logvar = out[:, :self.n_out], out[:, self.n_out:].clamp(-12, 6)
+        if self.residual:
+            mu = mu + x[:, 1:1 + self.n_out]
         return mu, logvar
 
 

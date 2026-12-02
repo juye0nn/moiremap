@@ -1,6 +1,6 @@
 """
-Benchmark: U-Net vs GPA across noise levels + conformal calibration of the
-U-Net's uncertainty.
+Benchmark GPA vs U-Net vs Hybrid (GPA + U-Net-learned residual correction) across noise
+levels, and calibrate the networks' uncertainty with split / Mondrian conformal.
 
     python scripts/evaluate.py
 
@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from moiremap.simulate import make_dataset, make_example, T_MEAN, T_STD, TARGET_NAMES
 from moiremap.gpa import gpa
-from moiremap.unet import MoireUNet
+from moiremap.unet import MoireUNet, gpa_channels
 from moiremap.conformal import Conformal
 
 torch.set_num_threads(2)
@@ -27,16 +27,26 @@ B = 16                         # border (px) excluded from "interior" metrics
 SIGMAS = [1.5, 2.0, 2.5, 3.0, 4.0]
 inner = (slice(None), slice(None), slice(B, -B), slice(B, -B))
 
-model = MoireUNet()
-model.load_state_dict(torch.load("results/unet.pt"))
-model.eval()
+
+def load(path, in_ch, residual=False):
+    m = MoireUNet(in_ch=in_ch, residual=residual)
+    m.load_state_dict(torch.load(path))
+    return m.eval()
 
 
-def unet_predict(X):
+NETS = {"U-Net": (load("results/unet.pt", 1), lambda X: X),
+        "Hybrid": (load("results/hybrid_res.pt", 5, residual=True), lambda X: gpa_channels(X[:, 0]))}
+# (results/hybrid.pt = plain concatenation hybrid; see results/ablation_concat_hybrid.json)
+COLORS = {"GPA": "#2563eb", "U-Net": "#f59e0b", "Hybrid": "#059669"}
+
+
+def net_predict(name, X):
+    model, prep = NETS[name]
+    Z = prep(X)
     mus, sds = [], []
     with torch.no_grad():
-        for i in range(0, len(X), 20):
-            mu, lv = model(torch.tensor(X[i:i+20]))
+        for i in range(0, len(Z), 20):
+            mu, lv = model(torch.tensor(Z[i:i+20]))
             mus.append(mu.numpy()); sds.append((0.5 * lv).exp().numpy())
     mu = np.concatenate(mus) * T_STD[None, :, None, None] + T_MEAN[None, :, None, None]
     sd = np.concatenate(sds) * T_STD[None, :, None, None]
@@ -53,90 +63,85 @@ def mae(P, Y, region=inner):
 
 if __name__ == "__main__":
     os.makedirs("figures", exist_ok=True)
-    res = {"alpha": ALPHA, "border_px": B, "noise_levels": NOISES}
+    res = {"alpha": ALPHA, "border_px": B, "noise_levels": NOISES, "n_test_per_level": N_TEST}
 
-    # ---- conformal calibration (random noise levels, like training) ----
+    # ---- conformal calibration on held-out images (random noise, like training) ----
     Xc, Yc = make_dataset(1000, seed=3)
-    mu_c, sd_c = unet_predict(Xc)
-    scores = (np.abs(Yc - mu_c) / sd_c)[inner]                 # (n, 4, h, w)
-    scores = np.moveaxis(scores, 1, 0).reshape(4, -1)
-    n_cal = scores.shape[1]
-    qlev = min(1.0, np.ceil((n_cal + 1) * (1 - ALPHA)) / n_cal)
-    q = np.quantile(scores, qlev, axis=1)                      # per channel
-    res["conformal_q"] = q.round(4).tolist()
-    res["gaussian_z"] = 1.645
-    print("conformal multipliers q (vs Gaussian 1.645):", q.round(3))
-    mond = Conformal(ALPHA, n_bins=5).fit(Yc, mu_c, sd_c, Xc[:, 0], inner)
-    res["mondrian_q"] = mond.q.round(4).tolist()
-    print("Mondrian q per noise bin (twist channel):", mond.q[:, 0].round(3))
+    conf = {}
+    for name in NETS:
+        mu_c, sd_c = net_predict(name, Xc)
+        conf[name] = {"marginal": Conformal(ALPHA, 1).fit(Yc, mu_c, sd_c, Xc[:, 0], inner),
+                      "mondrian": Conformal(ALPHA, 5).fit(Yc, mu_c, sd_c, Xc[:, 0], inner)}
+        res[f"{name}_q_marginal"] = conf[name]["marginal"].q.round(4).tolist()
+        res[f"{name}_q_mondrian"] = conf[name]["mondrian"].q.round(4).tolist()
 
     rows = []
     for nz in NOISES:
-        # tune GPA mask width on a separate validation set at this noise level
         Xv, Yv = make_dataset(25, seed=int(500 + 100 * nz), noise=nz)
         best = min(SIGMAS, key=lambda s: mae(gpa_predict(Xv, s), Yv)[0])
         X, Y = make_dataset(N_TEST, seed=int(900 + 100 * nz), noise=nz)
         Pg = gpa_predict(X, best)
-        mu, sd = unet_predict(X)
-        err = np.abs(Y - mu)
-        cov_conf = (err <= q[None, :, None, None] * sd)[inner].mean((0, 2, 3))
-        cov_gaus = (err <= 1.645 * sd)[inner].mean((0, 2, 3))
-        width = (2 * q[None, :, None, None] * sd)[inner].mean((0, 2, 3))
-        qm = mond.multipliers(X[:, 0])[:, :, None, None]
-        cov_mond = (err <= qm * sd)[inner].mean((0, 2, 3))
-        width_mond = (2 * qm * sd)[inner].mean((0, 2, 3))
-        # how well each method recovers the *amount* of twist disorder per image
-        true_std = Y[:, 0, B:-B, B:-B].std((1, 2))
         row = {"noise": nz, "gpa_sigma": best,
-               "gpa_mae_interior": mae(Pg, Y).round(5).tolist(),
-               "unet_mae_interior": mae(mu, Y).round(5).tolist(),
-               "gpa_mae_full": mae(Pg, Y, np.s_[:]).round(5).tolist(),
-               "unet_mae_full": mae(mu, Y, np.s_[:]).round(5).tolist(),
-               "coverage_conformal": cov_conf.round(4).tolist(),
-               "coverage_gaussian": cov_gaus.round(4).tolist(),
-               "interval_width": width.round(5).tolist(),
-               "coverage_mondrian": cov_mond.round(4).tolist(),
-               "interval_width_mondrian": width_mond.round(5).tolist(),
-               "disorder_std_true": true_std.tolist(),
-               "disorder_std_gpa": Pg[:, 0, B:-B, B:-B].std((1, 2)).tolist(),
-               "disorder_std_unet": mu[:, 0, B:-B, B:-B].std((1, 2)).tolist()}
+               "mae_interior": {"GPA": mae(Pg, Y).round(5).tolist()},
+               "mae_full": {"GPA": mae(Pg, Y, np.s_[:]).round(5).tolist()},
+               "disorder_std_true": Y[:, 0, B:-B, B:-B].std((1, 2)).round(5).tolist(),
+               "disorder_std": {"GPA": Pg[:, 0, B:-B, B:-B].std((1, 2)).round(5).tolist()}}
+        for name in NETS:
+            mu, sd = net_predict(name, X)
+            err = np.abs(Y - mu)
+            row["mae_interior"][name] = mae(mu, Y).round(5).tolist()
+            row["mae_full"][name] = mae(mu, Y, np.s_[:]).round(5).tolist()
+            row["disorder_std"][name] = mu[:, 0, B:-B, B:-B].std((1, 2)).round(5).tolist()
+            cov = {"gaussian": (err <= 1.645 * sd)[inner].mean((0, 2, 3))}
+            wid = {}
+            for kind in ["marginal", "mondrian"]:
+                qm = conf[name][kind].multipliers(X[:, 0])[:, :, None, None]
+                cov[kind] = (err <= qm * sd)[inner].mean((0, 2, 3))
+                wid[kind] = (2 * qm * sd)[inner].mean((0, 2, 3))
+            row[f"{name}_coverage"] = {k: v.round(4).tolist() for k, v in cov.items()}
+            row[f"{name}_interval_width"] = {k: v.round(5).tolist() for k, v in wid.items()}
         rows.append(row)
-        print(f"noise {nz:.2f} | twist MAE (deg) GPA {row['gpa_mae_interior'][0]:.4f} "
-              f"U-Net {row['unet_mae_interior'][0]:.4f} | exy MAE (%) GPA "
-              f"{row['gpa_mae_interior'][3]:.4f} U-Net {row['unet_mae_interior'][3]:.4f} | "
-              f"coverage gauss {cov_gaus.mean():.3f} conf {cov_conf.mean():.3f} mondrian {cov_mond.mean():.3f}", flush=True)
+        m = row["mae_interior"]
+        print(f"noise {nz:.2f} | twist MAE (deg) GPA {m['GPA'][0]:.4f} U-Net {m['U-Net'][0]:.4f} "
+              f"Hybrid {m['Hybrid'][0]:.4f} | eyy MAE (%) GPA {m['GPA'][2]:.4f} U-Net "
+              f"{m['U-Net'][2]:.4f} Hybrid {m['Hybrid'][2]:.4f} | Hybrid coverage: gauss "
+              f"{np.mean(row['Hybrid_coverage']['gaussian']):.3f} marginal "
+              f"{np.mean(row['Hybrid_coverage']['marginal']):.3f} mondrian "
+              f"{np.mean(row['Hybrid_coverage']['mondrian']):.3f}", flush=True)
     res["rows"] = rows
     json.dump(res, open("results/benchmark.json", "w"), indent=1)
 
     # ---- figure: accuracy vs noise ----
     fig, ax = plt.subplots(1, 4, figsize=(16, 3.6))
     for c in range(4):
-        ax[c].plot(NOISES, [r["gpa_mae_interior"][c] for r in rows], "o-", label="GPA (tuned)")
-        ax[c].plot(NOISES, [r["unet_mae_interior"][c] for r in rows], "s-", label="U-Net")
-        ax[c].set_title(TARGET_NAMES[c]); ax[c].set_xlabel("noise level")
-        ax[c].set_ylim(bottom=0)
-    ax[0].set_ylabel("mean abs. error"); ax[0].legend()
+        for name, mk in [("GPA", "o-"), ("U-Net", "s-"), ("Hybrid", "D-")]:
+            ax[c].plot(NOISES, [r["mae_interior"][name][c] for r in rows], mk,
+                       color=COLORS[name], label=name if name != "GPA" else "GPA (tuned)")
+        ax[c].set_title(TARGET_NAMES[c]); ax[c].set_xlabel("noise level"); ax[c].set_ylim(bottom=0)
+    ax[0].set_ylabel("mean absolute error"); ax[0].legend()
     plt.tight_layout(); plt.savefig("figures/accuracy_vs_noise.png", dpi=150); plt.close()
 
-    # ---- figure: coverage ----
-    fig, ax = plt.subplots(figsize=(5.5, 3.8))
-    ax.plot(NOISES, [np.mean(r["coverage_gaussian"]) for r in rows], "o-", label="raw network σ (±1.645σ)")
-    ax.plot(NOISES, [np.mean(r["coverage_conformal"]) for r in rows], "s-", label="conformal (marginal)")
-    ax.plot(NOISES, [np.mean(r["coverage_mondrian"]) for r in rows], "D-", label="conformal (noise-binned)")
-    ax.axvspan(1.2, 1.3, color="0.9", zorder=0)
-    ax.text(1.21, 0.53, "beyond\ncalibration\nrange", fontsize=7)
+    # ---- figure: coverage (Hybrid) ----
+    fig, ax = plt.subplots(figsize=(5.8, 3.9))
+    for kind, mk, lab in [("gaussian", "o-", "raw network σ (±1.645σ)"),
+                          ("marginal", "s-", "conformal (marginal)"),
+                          ("mondrian", "D-", "conformal (noise-binned)")]:
+        ax.plot(NOISES, [np.mean(r["Hybrid_coverage"][kind]) for r in rows], mk, label=lab)
     ax.axhline(1 - ALPHA, color="k", ls="--", lw=1, label="target 90%")
+    ax.axvspan(1.2, 1.3, color="0.9", zorder=0)
+    ax.text(1.205, 0.765, "beyond\ncalibration\nrange", fontsize=7)
     ax.set_xlabel("noise level"); ax.set_ylabel("fraction of pixels covered")
-    ax.set_ylim(0.5, 1.0); ax.legend(); ax.set_title("Are the error bars honest?")
+    ax.set_ylim(0.75, 1.0); ax.legend(loc="lower left", fontsize=8)
+    ax.set_title("Are the error bars honest? (Hybrid model)")
     plt.tight_layout(); plt.savefig("figures/coverage.png", dpi=150); plt.close()
 
     # ---- figure: disorder recovery ----
     fig, ax = plt.subplots(figsize=(5, 4.2))
-    r = rows[2]
-    ax.scatter(r["disorder_std_true"], r["disorder_std_gpa"], s=12, label="GPA")
-    ax.scatter(r["disorder_std_true"], r["disorder_std_unet"], s=12, label="U-Net")
-    m = max(r["disorder_std_true"]) * 1.1
-    ax.plot([0, m], [0, m], "k--", lw=1)
+    r = rows[3]
+    for name in ["GPA", "U-Net", "Hybrid"]:
+        ax.scatter(r["disorder_std_true"], r["disorder_std"][name], s=12, color=COLORS[name], label=name)
+    mx = max(r["disorder_std_true"]) * 1.1
+    ax.plot([0, mx], [0, mx], "k--", lw=1)
     ax.set_xlabel("true twist-angle spread (deg)"); ax.set_ylabel("recovered spread (deg)")
     ax.set_title(f"Twist disorder per image (noise {r['noise']})"); ax.legend()
     plt.tight_layout(); plt.savefig("figures/disorder_recovery.png", dpi=150); plt.close()
@@ -147,17 +152,16 @@ if __name__ == "__main__":
         img, Yh = make_example(rng, noise=0.75)
         if Yh[0].std() > 0.05:
             break
-    best = rows[3]["gpa_sigma"]
-    Pg = gpa(img, best)
-    mu, sd = unet_predict(img[None, None])
-    mu, sd = mu[0], sd[0]
+    Pg = gpa(img, rows[3]["gpa_sigma"])
+    mu, sd = net_predict("Hybrid", img[None, None])
+    qh = conf["Hybrid"]["mondrian"].multipliers(img[None])[0, 0]
     vmin, vmax = np.percentile(Yh[0], [1, 99])
     panels = [(img, "moiré image (noise 0.75)", "afmhot", None),
               (Yh[0], "true twist (deg)", "RdBu_r", (vmin, vmax)),
-              (Pg[0], "GPA twist", "RdBu_r", (vmin, vmax)),
-              (mu[0], "U-Net twist", "RdBu_r", (vmin, vmax)),
-              (mond.multipliers(img[None])[0, 0] * sd[0], "U-Net 90% interval half-width", "viridis", None),
-              (np.abs(mu[0] - Yh[0]), "U-Net |error|", "viridis", None)]
+              (Pg[0], "GPA", "RdBu_r", (vmin, vmax)),
+              (mu[0, 0], "Hybrid (ours)", "RdBu_r", (vmin, vmax)),
+              (qh * sd[0, 0], "90% interval half-width (deg)", "viridis", None),
+              (np.abs(mu[0, 0] - Yh[0]), "|error| (deg)", "viridis", None)]
     fig, ax = plt.subplots(1, 6, figsize=(21, 3.8))
     for a, (im, t, cm, lim) in zip(ax, panels):
         h = a.imshow(im, cmap=cm, vmin=lim[0] if lim else None, vmax=lim[1] if lim else None)

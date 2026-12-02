@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moiremap: mapping twist disorder in moiré materials</title>
+<meta name="description" content="Calibrated deep learning for twist-angle and heterostrain maps from moiré images, benchmarked against geometric phase analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #EEF1F4;
+    --paper: #F8FAFB;
+    --ink: #1C2635;
+    --ink-2: #4A5668;
+    --rule: #C9D1DB;
+    --blue: #2D5DA1;
+    --red: #B2343C;
+    --serif: "Source Serif 4", Georgia, serif;
+    --sans: "Public Sans", system-ui, sans-serif;
+    --measure: 68ch;
+    --wide: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font-family: var(--serif); font-size: 1.125rem; line-height: 1.62;
+    font-optical-sizing: auto;
+  }
+  a { color: var(--blue); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+
+  .col { max-width: var(--measure); margin: 0 auto; padding: 0 1.5rem; }
+  .wide { max-width: var(--wide); margin: 0 auto; padding: 0 1.5rem; }
+
+  /* hero */
+  header.hero { padding: 4.5rem 0 2rem; }
+  .hero h1 {
+    font-size: clamp(2.3rem, 5.2vw, 3.6rem); line-height: 1.06; font-weight: 700;
+    letter-spacing: -0.015em; margin: 0 0 1.25rem; max-width: 17ch;
+  }
+  .hero .lede { font-size: 1.3rem; line-height: 1.5; color: var(--ink-2); margin: 0 0 1.5rem; max-width: 56ch; }
+  .links { font-family: var(--sans); font-size: 0.95rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .links a { font-weight: 600; }
+
+  .lab {
+    margin: 2.5rem auto 0; background: var(--paper); border: 1px solid var(--rule);
+    border-radius: 6px; overflow: hidden;
+  }
+  .lab canvas { display: block; width: 100%; height: 340px; }
+  .lab .controls {
+    font-family: var(--sans); font-size: 0.92rem; display: grid;
+    grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center;
+    padding: 0.9rem 1.1rem; border-top: 1px solid var(--rule); color: var(--ink-2);
+  }
+  .lab input[type=range] { width: 100%; accent-color: var(--blue); }
+  .lab output { font-variant-numeric: tabular-nums; color: var(--ink); min-width: 15ch; text-align: right; }
+  .lab-note { font-family: var(--sans); font-size: 0.85rem; color: var(--ink-2); margin: 0.6rem 0 0; }
+
+  main section { padding: 3.25rem 0 0; }
+  h2 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 1rem; font-weight: 600; letter-spacing: -0.01em; }
+  h3 { font-size: 1.2rem; margin: 2rem 0 0.5rem; font-weight: 600; }
+  p { margin: 0 0 1rem; }
+
+  figure { margin: 2rem auto 0; }
+  figure img { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--rule); border-radius: 4px; }
+  figcaption { font-family: var(--sans); font-size: 0.9rem; line-height: 1.5; color: var(--ink-2); margin-top: 0.7rem; max-width: 80ch; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+  table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.95rem; font-variant-numeric: tabular-nums; margin: 1.5rem 0 0.5rem; }
+  th, td { text-align: right; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--rule); }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font-weight: 600; color: var(--ink-2); border-bottom: 1.5px solid var(--ink); }
+  td.best { color: var(--blue); font-weight: 600; }
+  .note { font-family: var(--sans); font-size: 0.88rem; color: var(--ink-2); }
+
+  ol.steps { padding-left: 1.4rem; }
+  ol.steps li { margin-bottom: 0.8rem; padding-left: 0.3rem; }
+  ol.steps li::marker { font-family: var(--sans); font-weight: 600; color: var(--blue); }
+
+  pre {
+    font-size: 0.88rem; line-height: 1.5; background: var(--ink); color: #E6ECF3;
+    padding: 1rem 1.2rem; border-radius: 6px; overflow-x: auto;
+  }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  p code, li code { font-size: 0.9em; background: #E1E6EC; padding: 0.08em 0.3em; border-radius: 3px; }
+
+  footer { margin-top: 4.5rem; padding: 2rem 0 3rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.9rem; color: var(--ink-2); }
+
+  @media (max-width: 760px) {
+    body { font-size: 1.05rem; }
+    .pair { grid-template-columns: 1fr; }
+    .lab canvas { height: 260px; }
+    .lab .controls { grid-template-columns: 1fr; gap: 0.4rem; }
+    .lab output { text-align: left; }
+    table { font-size: 0.85rem; }
+    th, td { padding: 0.45rem 0.35rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="col">
+    <h1>Mapping twist-angle disorder in moiré materials, with error bars you can trust</h1>
+    <p class="lede">A twisted bilayer is only magic if its twist is uniform. This project measures how far that fails, pixel by pixel, from a single moiré image, and attaches calibrated uncertainty to every pixel.</p>
+    <div class="links">
+      <a href="https://github.com/juye0nn/moiremap">Code on GitHub</a>
+      <a href="#results">Results</a>
+      <a href="#reproduce">Reproduce it</a>
+    </div>
+  </div>
+  <div class="wide">
+    <div class="lab">
+      <canvas id="moire" aria-label="Two overlaid hexagonal lattices forming a moiré pattern"></canvas>
+      <div class="controls">
+        <label for="twist">Twist angle</label>
+        <input id="twist" type="range" min="1" max="12" step="0.1" value="4">
+        <output id="readout" for="twist"></output>
+      </div>
+    </div>
+    <p class="lab-note">Two hexagonal lattices, one rotated. Smaller twists make larger moiré cells: L = a / (2 sin(θ/2)). In graphene the flat bands appear near 1.1°, where L ≈ 13 nm.</p>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="col">
+      <h2>Why disorder matters</h2>
+      <p>Magic-angle graphene's flat bands exist in a narrow window of twist, and real devices drift out of it: the twist wanders across a sample and the layers stretch unequally (heterostrain). A continuum-model calculation shows how unforgiving that is. At the magic angle, {{STRAIN_01}} heterostrain widens the flat bands about {{STRAIN_01_X}}× (from {{W0}} to {{W01}} meV), and {{STRAIN_05}} widens them about {{STRAIN_05_X}}×.</p>
+    </div>
+    <figure class="wide">
+      <a href="figures/strain_phase_diagram.png"><img src="figures/strain_phase_diagram.png" alt="Flat-band width as a function of twist angle and heterostrain" loading="lazy"></a>
+      <figcaption>Flat-band width of twisted bilayer graphene over twist angle and heterostrain (Bistritzer–MacDonald model with heterostrain and pseudo-gauge fields). The sharp magic-angle minimum washes out within a few tenths of a percent of strain.</figcaption>
+    </figure>
+  </section>
+
+  <section id="results">
+    <div class="col">
+      <h2>Results</h2>
+      <p>Each method reads a {{N_PIX}}×{{N_PIX}} moiré image ({{FOV}} nm field of view) and returns maps of local twist and the three strain components. Test images are simulated from smooth random displacement fields, so the true maps are exact. Errors are measured on the image interior, {{N_TEST}} images per noise level.</p>
+    </div>
+    <figure class="wide">
+      <a href="figures/headline.png"><img src="figures/headline.png" alt="A noisy moiré image, its true twist map, and the maps recovered by GPA and the hybrid model, with uncertainty and error" loading="lazy"></a>
+      <figcaption>One test image at noise 0.75. Left to right: input, true twist, geometric phase analysis, the hybrid model, its calibrated 90% interval half-width, and its actual error.</figcaption>
+    </figure>
+    <div class="col">
+      <h3>Accuracy at high noise (noise level 1.0)</h3>
+      {{TABLE}}
+      <p class="note">Mean absolute error, interior pixels. Best per column in blue. GPA's mask width is tuned separately at every noise level, which makes it as strong as it can be.</p>
+      <p>{{ACCURACY_SENTENCE}}</p>
+    </div>
+    <figure class="wide">
+      <a href="figures/accuracy_vs_noise.png"><img src="figures/accuracy_vs_noise.png" alt="Mean absolute error versus noise level for GPA, U-Net and hybrid, for twist and each strain component" loading="lazy"></a>
+      <figcaption>Error versus image noise. A plain U-Net is the best twist estimator but cannot recover e<sub>yy</sub>: that component shows up mainly as a slight rotation of the whole moiré lattice, an absolute orientation that convolutions measure poorly. Feeding the network GPA's maps and learning only a correction fixes this.</figcaption>
+    </figure>
+
+    <div class="col"><h3>Error bars that hold up</h3>
+      <p>{{COVERAGE_SENTENCE}}</p>
+    </div>
+    <div class="wide pair">
+      <figure>
+        <a href="figures/coverage.png"><img src="figures/coverage.png" alt="Coverage of 90% intervals versus noise for raw, marginal conformal, and noise-binned conformal" loading="lazy"></a>
+        <figcaption>Fraction of pixels whose true value falls inside the 90% interval. Noise-binned (Mondrian) conformal calibration uses a noise score computed from the image itself, so it needs no labels at test time.</figcaption>
+      </figure>
+      <figure>
+        <a href="figures/disorder_recovery.png"><img src="figures/disorder_recovery.png" alt="Recovered versus true twist-angle spread per image" loading="lazy"></a>
+        <figcaption>The quantity a device maker cares about: how much the twist varies across a sample. GPA systematically underestimates large spreads; the learned models track the truth.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="col">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Simulate devices.</strong> Draw a mean twist (0.95–1.35°), a uniform heterostrain (up to 0.5%) and smooth random disorder (twist puddles up to 0.1° RMS plus strain puddles). All maps come from one displacement field, so they are physically compatible.</li>
+        <li><strong>Render microscopy.</strong> The moiré contrast is Σ cos(g<sub>i</sub>·u(r)). Add STM-like artifacts: blur, white noise, scan-line offsets, a tilted background.</li>
+        <li><strong>Classical baseline.</strong> Geometric phase analysis finds two moiré Bragg peaks, isolates each with a Fourier mask, and turns local phase gradients into the displacement gradient.</li>
+        <li><strong>Learn.</strong> A U-Net predicts a mean and a variance for every pixel, trained with a Gaussian likelihood. The hybrid version receives GPA's maps as input and predicts only a correction to them.</li>
+        <li><strong>Calibrate.</strong> Split conformal prediction rescales the variances on 1,000 held-out images so that 90% intervals contain the truth 90% of the time, separately for each image-quality bin.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="col">
+      <h2>Limits, stated plainly</h2>
+      <p>Everything here is simulated. The imaging model is a reasonable stand-in for STM or dark-field TEM at the moiré scale, but real data will have artifacts it does not include, such as tip changes, atomic reconstruction and drift. The coverage guarantee is marginal over images and pixels within each noise bin, not per pixel. Coverage was checked up to noise 1.25, just past the calibration range (shaded in the coverage plot); much noisier data would need recalibration. The twist sign cannot be determined from a moiré image alone, so twist is reported as positive.</p>
+      <p>The next step is real data: run the pipeline on published STM or 4D-STEM images of twisted bilayer graphene, and fine-tune with a small labeled set.</p>
+    </div>
+  </section>
+
+  <section id="reproduce">
+    <div class="col">
+      <h2>Reproduce it</h2>
+      <p>Everything runs on a laptop CPU. Training each network takes about 20 minutes.</p>
+<pre><code>git clone https://github.com/juye0nn/moiremap && cd moiremap
+pip install -r requirements.txt
+python scripts/strain_phase_diagram.py
+python scripts/train_unet.py
+python scripts/train_unet.py --hybrid --residual --out results/hybrid_res.pt
+python scripts/evaluate.py
+python scripts/build_site.py</code></pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="col">
+    Built by <a href="https://github.com/juye0nn">juye0nn</a>. Companion project: <a href="https://github.com/juye0nn/twistlab">twistlab</a>, a self-driving desktop twistronics rig. Code under the MIT license.
+  </div>
+</footer>
+
+<script>
+(() => {
+  const canvas = document.getElementById("moire");
+  const slider = document.getElementById("twist");
+  const out = document.getElementById("readout");
+  const ctx = canvas.getContext("2d");
+  const A = 10; // lattice spacing in CSS px
+
+  function lattice(w, h, theta, color) {
+    const c = Math.cos(theta), s = Math.sin(theta);
+    const R = Math.hypot(w, h) / 2 + A * 2;
+    const n = Math.ceil(R / A) + 2;
+    const cx = w / 2, cy = h / 2;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (let j = -n; j <= n; j++) {
+      for (let i = -2 * n; i <= 2 * n; i++) {
+        const x0 = A * (i + 0.5 * j), y0 = A * (Math.sqrt(3) / 2) * j;
+        if (x0 * x0 + y0 * y0 > R * R) continue;
+        const x = cx + c * x0 - s * y0, y = cy + s * x0 + c * y0;
+        if (x < -3 || y < -3 || x > w + 3 || y > h + 3) continue;
+        ctx.moveTo(x + 2.3, y);
+        ctx.arc(x, y, 2.3, 0, Math.PI * 2);
+      }
+    }
+    ctx.fill();
+  }
+
+  function draw() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const deg = parseFloat(slider.value);
+    const th = deg * Math.PI / 180;
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#F8FAFB"; ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = "multiply";
+    lattice(w, h, -th / 2, "#2D5DA1");
+    lattice(w, h, th / 2, "#B2343C");
+    const L = 1 / (2 * Math.sin(th / 2));
+    out.value = `${deg.toFixed(1)}°, moiré cell ${L.toFixed(1)} a`;
+  }
+  slider.addEventListener("input", draw);
+  window.addEventListener("resize", draw);
+  draw();
+})();
+</script>
+</body>
+</html>
