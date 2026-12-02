@@ -1,0 +1,66 @@
+{
+ "closed_forms_match_tensor_model_max_abs_err": 3.66205343881779e-15,
+ "monolayer_intensity_60deg_periodic": true,
+ "monolayer_amplitude_flips_sign_at_60deg": true,
+ "monolayer_amplitude_120deg_periodic": true,
+ "monolayer_parallel_intensity_is_cos2_3phi": true,
+ "circular_phase_slope_plus": 3.0000000000000004,
+ "circular_phase_slope_minus": -3.0000000000000004,
+ "moire_wavevectors_identical_for_D_and_D_plus_60": true
+}
+A_R_vs_H             homobilayer, interlayer phase 0 rad      overlap  intensity gap 1.47e+01 acc ['1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 10  [7s]
+A_R_vs_H             homobilayer, interlayer phase 0 rad      overlap  circular  gap 1.13e+01 acc ['1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 10  [11s]
+A_R_vs_H             homobilayer, interlayer phase 0 rad      overlap  cans      gap 8.24e+00 acc ['1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 10  [18s]
+A_R_vs_H             homobilayer, interlayer phase 0 rad      separate intensity gap 1.15e-08 acc ['0.55', '0.51', '0.38', '0.50', '0.47', '0.47', '0.57', '0.49'] N95 None  [26s]
+A_R_vs_H             homobilayer, interlayer phase 0 rad      separate circular  gap 0.00e+00 acc ['0.52', '0.56', '0.54', '0.47', '0.46', '0.49', '0.48', '0.43'] N95 None  [31s]
+A_R_vs_H             homobilayer, interlayer phase 0 rad      separate cans      gap 8.24e+00 acc ['1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 10  [40s]
+A_R_vs_H             homobilayer, interlayer phase 0.5 rad    overlap  intensity gap 1.29e+01 acc ['1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 10  [47s]
+A_R_vs_H             homobilayer, interlayer phase 0.5 rad    overlap  circular  gap 9.91e+00 acc ['1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 10  [50s]
+A_R_vs_H             homobilayer, interlayer phase 0.5 rad    overlap  cans      gap 8.24e+00 acc ['1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 10  [57s]
+A_R_vs_H             homobilayer, interlayer phase 0.5 rad    separate intensity gap 1.15e-08 acc ['0.57', '0.54', '0.47', '0.47', '0.53', '0.56', '0.47', '0.39'] N95 None  [66s]
+A_R_vs_H             homobilayer, interlayer phase 0.5 rad    separate circular  gap 0.00e+00 acc ['0.53', '0.47', '0.42', '0.53', '0.55', '0.47', '0.53', '0.54'] N95 None  [71s]
+A_R_vs_H             homobilayer, interlayer phase 0.5 rad    separate cans      gap 8.24e+00 acc ['1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 10  [81s]
+B_twist_sign         homobilayer, interlayer phase 0.00 rad   overlap  intensity gap 3.71e-09 acc ['0.53', '0.42', '0.51', '0.47', '0.49', '0.46', '0.47', '0.39'] N95 None  [85s]
+B_twist_sign         homobilayer, interlayer phase 0.00 rad   overlap  circular  gap 0.00e+00 acc ['0.55', '0.48', '0.54', '0.47', '0.59', '0.52', '0.44', '0.49'] N95 None  [87s]
+B_twist_sign         homobilayer, interlayer phase 0.00 rad   overlap  cans      gap 5.38e-10 acc ['0.55', '0.51', '0.46', '0.47', '0.47', '0.48', '0.54', '0.47'] N95 None  [90s]
+B_twist_sign         homobilayer, interlayer phase 0.00 rad   separate intensity gap 3.45e-01 acc ['0.84', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 100  [95s]
+B_twist_sign         homobilayer, interlayer phase 0.00 rad   separate circular  gap 0.00e+00 acc ['0.53', '0.45', '0.50', '0.52', '0.45', '0.48', '0.47', '0.58'] N95 None  [97s]
+B_twist_sign         homobilayer, interlayer phase 0.00 rad   separate cans      gap 3.46e-01 acc ['0.88', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 100  [102s]
+B_twist_sign         homobilayer, interlayer phase 0.05 rad   overlap  intensity gap 3.71e-09 acc ['0.52', '0.43', '0.45', '0.49', '0.53', '0.39', '0.49', '0.42'] N95 None  [106s]
+B_twist_sign         homobilayer, interlayer phase 0.05 rad   overlap  circular  gap 3.25e-02 acc ['0.59', '0.53', '0.57', '0.83', '0.97', '1.00', '1.00', '1.00'] N95 100000  [107s]
+B_twist_sign         homobilayer, interlayer phase 0.05 rad   overlap  cans      gap 1.22e-02 acc ['0.47', '0.57', '0.74', '0.90', '1.00', '1.00', '1.00', '1.00'] N95 100000  [111s]
+B_twist_sign         homobilayer, interlayer phase 0.05 rad   separate intensity gap 3.45e-01 acc ['0.78', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 100  [115s]
+B_twist_sign         homobilayer, interlayer phase 0.05 rad   separate circular  gap 0.00e+00 acc ['0.46', '0.51', '0.60', '0.56', '0.49', '0.50', '0.51', '0.47'] N95 None  [118s]
+B_twist_sign         homobilayer, interlayer phase 0.05 rad   separate cans      gap 3.46e-01 acc ['0.83', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 100  [123s]
+B_twist_sign         homobilayer, interlayer phase 0.50 rad   overlap  intensity gap 3.48e-09 acc ['0.53', '0.51', '0.50', '0.49', '0.48', '0.57', '0.50', '0.50'] N95 None  [126s]
+B_twist_sign         homobilayer, interlayer phase 0.50 rad   overlap  circular  gap 3.12e-01 acc ['0.53', '0.69', '0.96', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 1000  [128s]
+B_twist_sign         homobilayer, interlayer phase 0.50 rad   overlap  cans      gap 1.21e-01 acc ['0.66', '0.91', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 1000  [132s]
+B_twist_sign         homobilayer, interlayer phase 0.50 rad   separate intensity gap 3.45e-01 acc ['0.86', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 100  [136s]
+B_twist_sign         homobilayer, interlayer phase 0.50 rad   separate circular  gap 0.00e+00 acc ['0.50', '0.49', '0.56', '0.44', '0.47', '0.62', '0.48', '0.45'] N95 None  [138s]
+B_twist_sign         homobilayer, interlayer phase 0.50 rad   separate cans      gap 3.46e-01 acc ['0.89', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 100  [143s]
+B_twist_sign         homobilayer, interlayer phase 1.57 rad   overlap  intensity gap 1.85e-09 acc ['0.49', '0.59', '0.50', '0.53', '0.51', '0.48', '0.40', '0.49'] N95 None  [147s]
+B_twist_sign         homobilayer, interlayer phase 1.57 rad   overlap  circular  gap 6.51e-01 acc ['0.72', '0.91', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 1000  [149s]
+B_twist_sign         homobilayer, interlayer phase 1.57 rad   overlap  cans      gap 3.46e-01 acc ['0.90', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 100  [152s]
+B_twist_sign         homobilayer, interlayer phase 1.57 rad   separate intensity gap 3.45e-01 acc ['0.83', '0.99', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 100  [157s]
+B_twist_sign         homobilayer, interlayer phase 1.57 rad   separate circular  gap 0.00e+00 acc ['0.48', '0.44', '0.38', '0.53', '0.54', '0.47', '0.49', '0.58'] N95 None  [160s]
+B_twist_sign         homobilayer, interlayer phase 1.57 rad   separate cans      gap 3.46e-01 acc ['0.92', '0.99', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 100  [164s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 0.00 rad         overlap  intensity gap 2.53e-02 acc ['0.62', '0.79', '0.82', '0.92', '0.99', '1.00', '1.00', '1.00'] N95 100000  [172s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 0.00 rad         overlap  circular  gap 1.94e-02 acc ['0.61', '0.65', '0.75', '0.83', '0.94', '1.00', '1.00', '1.00'] N95 1000000  [175s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 0.00 rad         overlap  cans      gap 7.30e-03 acc ['0.60', '0.78', '0.78', '0.93', '1.00', '1.00', '1.00', '1.00'] N95 100000  [181s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 0.00 rad         separate intensity gap 3.75e-01 acc ['0.87', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 100  [191s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 0.00 rad         separate circular  gap 0.00e+00 acc ['0.55', '0.53', '0.47', '0.49', '0.58', '0.57', '0.53', '0.45'] N95 None  [196s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 0.00 rad         separate cans      gap 3.75e-01 acc ['0.88', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 100  [205s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 0.79 rad         overlap  intensity gap 2.06e-02 acc ['0.51', '0.62', '0.82', '0.93', '1.00', '1.00', '1.00', '1.00'] N95 100000  [211s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 0.79 rad         overlap  circular  gap 5.00e-01 acc ['0.62', '0.91', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 1000  [215s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 0.79 rad         overlap  cans      gap 2.03e-01 acc ['0.85', '0.99', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 100  [221s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 0.79 rad         separate intensity gap 3.75e-01 acc ['0.87', '0.99', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 100  [230s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 0.79 rad         separate circular  gap 0.00e+00 acc ['0.48', '0.55', '0.44', '0.44', '0.52', '0.44', '0.52', '0.45'] N95 None  [234s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 0.79 rad         separate cans      gap 3.75e-01 acc ['0.87', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 100  [243s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 1.57 rad         overlap  intensity gap 1.46e-02 acc ['0.55', '0.62', '0.78', '0.95', '1.00', '1.00', '1.00', '1.00'] N95 10000  [250s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 1.57 rad         overlap  circular  gap 3.10e-01 acc ['0.47', '0.74', '0.99', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 1000  [255s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 1.57 rad         overlap  cans      gap 3.75e-01 acc ['0.82', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 100  [262s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 1.57 rad         separate intensity gap 3.75e-01 acc ['0.89', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 100  [271s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 1.57 rad         separate circular  gap 0.00e+00 acc ['0.45', '0.47', '0.47', '0.52', '0.45', '0.53', '0.46', '0.43'] N95 None  [276s]
+C_branch_MoS2_WSe2   |r|=1, phase difference 1.57 rad         separate cans      gap 3.75e-01 acc ['0.88', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00', '1.00'] N95 100  [285s]
+twist from 2H below which the quadrupole channel dominates (deg): {'bilayer 2H-TMD (QSHG ~1e-4 of monolayer)': 0.191, 'bilayer hBN (QSHG ~1e-5 of monolayer)': 0.06}
+done in 285s

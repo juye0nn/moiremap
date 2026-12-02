@@ -138,6 +138,24 @@ outside the 2.46–3.17 Å training range):
 
 ![Zero-shot](figures/zero_shot.png)
 
+### What moiré imaging cannot know, and what SHG can add (theory)
+
+Moiré images fix the relative lattice deformation only up to the hexagonal point group: R vs H
+stacking, homobilayer twist sign, and twist/strain branches stay ambiguous. Motivated by
+arXiv:2601.08830 (complex-amplitude SHG of centrosymmetric bilayers) and Nature 632, 1038
+(SHG circular dichroism in MEMS-twisted hBN), `moiremap/shg.py` and
+`scripts/shg_identifiability.py` work out which SHG measurement resolves which ambiguity and
+with how many photons (shot-noise limit). `scripts/shg_fusion.py` then fuses SHG with GPA's
+branch candidates. **Theoretical analysis with synthetic data; no experimental data used.**
+
+![SHG identifiability](figures/shg_identifiability.png)
+
+- Outside the near-aligned window, moiré-only branch choice: ~16% correct; with simulated SHG
+  from exposed monolayers, or complex-amplitude SHG when the materials' phases differ: 97–100%.
+- No overlap measurement can fix a homobilayer's twist sign without an interlayer phase;
+  SHG-CD ∝ −8 sin β sin 3Δ.
+- Write-up with assumptions and limits: [docs/shg_orientation.md](docs/shg_orientation.md).
+
 ## What's inside
 
 | Piece | What it does | File |
@@ -150,6 +168,7 @@ outside the 2.46–3.17 Å training range):
 | Conformal calibration | Split conformal, plus Mondrian (noise-binned, label-free noise score) | `moiremap/conformal.py` |
 | Real materials | Lattice constants + process data with sources; screening; heterobilayer simulator, GPA with mismatch and process prior; hybrid | `moiremap/materials.py`, `moiremap/hetero.py`, `scripts/hetero_screening.py`, `scripts/evaluate_hetero.py` |
 | Database screening | JARVIS-DFT 2D (Hugging Face) → all hexagonal pairs; validation vs literature; zero-shot test | `scripts/jarvis_screening.py`, `scripts/zero_shot.py` |
+| Moiré + SHG (theory) | D3h SHG forward model; identifiability and photon budgets; fusion with GPA branches | `moiremap/shg.py`, `scripts/shg_{identifiability,fusion,figures}.py` |
 | Benchmark + site | All numbers and figures; site is generated from `results/benchmark.json` | `scripts/evaluate.py`, `scripts/build_site.py` |
 
 ## Reproduce

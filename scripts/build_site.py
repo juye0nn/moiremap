@@ -11,7 +11,8 @@ from moiremap.simulate import N_PIX, FOV_NM
 
 FIGS = ["strain_phase_diagram.png", "headline.png", "accuracy_vs_noise.png",
         "coverage.png", "disorder_recovery.png", "hetero_screening.png", "mocvd_case.png",
-        "hetero_benchmark.png", "jarvis_screening.png", "zero_shot.png"]
+        "hetero_benchmark.png", "jarvis_screening.png", "zero_shot.png",
+        "shg_patterns.png", "shg_identifiability.png", "shg_fusion.png"]
 METHODS = ["GPA", "U-Net", "Hybrid"]
 COLS = ["Twist (deg)", "e<sub>xx</sub> (%)", "e<sub>yy</sub> (%)", "e<sub>xy</sub> (%)"]
 
@@ -76,6 +77,12 @@ if __name__ == "__main__":
     semi = JP[JP.both_semiconducting]
     dft_err = max(abs(v["diff_pct"]) for v in jv.values() if isinstance(v, dict) and v.get("diff_pct") is not None)
     mis_err = max(abs(v["jarvis_pct"] - v["literature_pct"]) for k, v in jv.items() if "mismatch" in k)
+    fu = json.load(open("results/shg_fusion.json"))
+    out_bins = [fu["summary"][b] for b in fu["summary"] if not b.startswith("0-")]
+    w = [b["n"] for b in out_bins]
+    fu_prior = np.average([b["moire_only_prior"] for b in out_bins], weights=w)
+    fu_shg = min(np.average([b[k] for b in out_bins], weights=w) for k in
+                 ["intensity|separate|phase=0.00|N=1000", "cans|overlap|phase=0.79|N=1000"])
     html = open("site/template.html").read()
     subs = {"{{STRAIN_01}}": "0.1%", "{{STRAIN_05}}": "0.5%",
             "{{W0}}": f"{w0:.1f}", "{{W01}}": f"{w01:.1f}",
@@ -101,7 +108,9 @@ if __name__ == "__main__":
             "{{ZS_HYB}}": f"{zs['hybrid_strain_mae_mean']:.3f}", "{{ZS_GPA}}": f"{zs['gpa_strain_mae_mean']:.3f}",
             "{{ZS_COV_LO}}": f"{100*zs['coverage_range'][0]:.0f}", "{{ZS_COV_HI}}": f"{100*zs['coverage_range'][1]:.0f}",
             "{{ZS_REC_LO}}": f"{100*zs['coverage_recalibrated_range'][0]:.0f}",
-            "{{ZS_REC_HI}}": f"{100*zs['coverage_recalibrated_range'][1]:.0f}"}
+            "{{ZS_REC_HI}}": f"{100*zs['coverage_recalibrated_range'][1]:.0f}",
+            "{{FU_N}}": f"{fu['n_devices']}", "{{FU_PRIOR}}": f"{100*fu_prior:.0f}",
+            "{{FU_SHG}}": f"{100*fu_shg:.0f}"}
     for k, v in subs.items():
         html = html.replace(k, v)
     assert "{{" not in html, "unfilled placeholder"

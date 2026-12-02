@@ -210,6 +210,61 @@ materials it has never seen. Accuracy holds; honesty about uncertainty needs a f
 
 ---
 
+## Stage 6: What moiré imaging cannot know, and which SHG measurement can (Dec 2, ~01:10)
+
+**Question.** Building on two Cao-lab papers (complex-amplitude SHG of centrosymmetric
+bilayers, arXiv:2601.08830; MEMS-twisted hBN with SHG circular dichroism, Nature 632, 1038),
+can nonlinear optics resolve the crystallographic ambiguities that moiré imaging leaves?
+Constraint: a lightweight, physically justified proof of concept, with no network training.
+
+**Data check.** No raw data were available from either paper (no availability statement
+in the open versions; the Nature page couldn't be fetched). The work is a **theoretical
+analysis with synthetic data**, labeled as such.
+
+**Built.**
+
+- A D3h SHG forward model (`moiremap/shg.py`), with closed forms checked against the
+  tensor code (4×10⁻¹⁵).
+- An identifiability and photon-budget sweep (likelihood-ratio tests, shot-noise limit).
+- Fusion with the GPA branch candidates on 600 simulated MoS₂/WSe₂ images.
+
+![Stage 6 identifiability](figures/shg_identifiability.png)
+
+**Findings.**
+
+- **R vs H stacking** is invisible to moiré imaging (same Bravais lattice). It's easy on
+  the overlap with any SHG; on separate monolayers only complex amplitude resolves it.
+- **Twist sign:** with identical layers and no interlayer phase, *no* overlap measurement
+  can tell. Linear-polarization intensity never can. SHG-CD goes as **−8 sin β sin 3Δ**,
+  matching the 2024 paper's qualitative findings.
+- **Point-group branches (Stage 4's MoS₂/WSe₂ case):** resolved with ~10² photons from
+  separate monolayers, or by complex amplitude when the materials' SHG phases differ;
+  otherwise it takes 10⁴–10⁵.
+- **Fusion:** outside the near-aligned window (1–3° twist), moiré-only branch choice is
+  right ~16% of the time; with SHG it's 97–100%.
+- **Near-2H:** the quadrupole channel dominates within ~0.19° (TMD) / ~0.06° (hBN) of
+  anti-alignment (an estimate from the paper's reported ratios).
+
+![Stage 6 fusion](figures/shg_fusion.png)
+
+**What went wrong.** The first fusion run capped at ~93% accuracy. The strain-plausibility
+cutoff (1.2%) was narrower than the simulated process window, so ~9% of true states were
+filtered out. Fixed to the window's actual bound; the buggy result is kept as
+`results/shg_fusion_v1_cutoff_bug.json`.
+
+**Honest read.** These are model predictions under ideal shot-noise-limited detection,
+with free parameters (material phase difference, interlayer phase). Inside the window,
+uninformative SHG is worse than the prior, so the two should be combined, not swapped.
+Twisted bilayer graphene keeps C₂z, so this applies to TMD/hBN stacks rather than to Stage 3.
+
+**On camera:** the polar-plot figure. Two orientations look identical in ordinary SHG,
+then the complex amplitude's sign tells them apart; and the moiré is identical while the
+SHG is 1,000× dimmer. Then the fusion bar chart: 16% → 100%.
+
+Full write-up: [docs/shg_orientation.md](docs/shg_orientation.md).
+
+---
+
 ## What hasn't changed (the through-line)
 
 1. Always compare against the method labs actually use (GPA, PID), tuned to be as strong as possible.
@@ -238,3 +293,6 @@ materials it has never seen. Accuracy holds; honesty about uncertainty needs a f
 | MOCVD case | `figures/mocvd_case.png` |
 | 9,109 stacks | `figures/jarvis_screening.png` |
 | Unseen materials | `figures/zero_shot.png` |
+| SHG patterns: the 60° ambiguity and how the sign resolves it | `figures/shg_patterns.png` |
+| Which ambiguity each SHG measurement resolves | `figures/shg_identifiability.png` |
+| Moiré + SHG fusion (16% → 100%) | `figures/shg_fusion.png` |

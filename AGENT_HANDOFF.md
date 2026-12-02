@@ -1,7 +1,7 @@
 # Agent handoff: moiremap
 
 For any agent (human, Claude, Codex) joining this repository. Read this first, then
-`HISTORY.md` for how the project got here. **Last updated:** 2026-12-02, ~01:30 PT.
+`HISTORY.md` for how the project got here. **Last updated:** 2026-12-02, ~01:45 PT (Stage 6 complete and merged).
 
 Goal for this session (≈9 h): one defensible research contribution, aimed at Prof. Yuan
 Cao's lab (UC Berkeley). It extends moiré twist/strain estimation with **complex-amplitude
@@ -21,22 +21,26 @@ multi-degree-of-freedom control of two-dimensional materials*, Nature 632, 1038 
 | 3 | Heterostrain band model | 0.1% heterostrain widens flat bands ~5× | `moiremap/{bands,strain}.py`, `scripts/strain_phase_diagram.py` |
 | 4 | Real-material heterobilayers, process strain | MOCVD WS2/WSe2 case: −0.883% ± 0.042% recovered vs −0.884%; GPA needs a process-window prior (point-group ambiguity) | `moiremap/{materials,hetero}.py`, `scripts/{hetero_screening,evaluate_hetero}.py` |
 | 5 | JARVIS-DFT 2D screening (Hugging Face) | 9,109 imageable stacks; DFT vs measured lattice constants differ up to 1.3%; zero-shot accuracy transfers, coverage restored by simulation recalibration | `scripts/{jarvis_screening,zero_shot}.py` |
+| 6 | Moiré + SHG identifiability (theory, synthetic) | R/H, twist sign and point-group branches: which SHG modality resolves each, photon budgets; fusion with GPA: 16% → 97–100% correct branch outside the window | `moiremap/shg.py`, `scripts/shg_{identifiability,fusion,figures}.py`, `docs/shg_orientation.md` |
 
 Everything is **simulated or derived from published constants**. No experimental images
 have been analyzed. Do not describe any result as experimentally validated.
 
-## 2. Current task (in progress by Claude)
+## 2. Stage 6 (done, merged from branch `shg-orientation`)
 
 **Stage 6: what moiré imaging cannot determine, and which nonlinear-optical measurement can.**
 
-- Branch / worktree: `shg-orientation` at `../moiremap-shg` (do not edit these files on other branches):
+- Branch `shg-orientation` (worktree `../moiremap-shg`), merged into `main`. Files:
   - `moiremap/shg.py` (new): SHG forward model (dipole D3h layers, coherent bilayer sum,
     linear/circular/complex-amplitude detection, optional quadrupole floor).
   - `scripts/shg_identifiability.py` (new): symmetry checks + photon-budget classification.
   - `docs/shg_orientation.md` (new): the write-up, with assumptions and limits.
   - `results/shg_*.json`, `figures/shg_*.png` (new files only).
-- Will be merged to `main` only after its checks pass; `HISTORY.md` gets a new Stage 6
-  (appended, nothing above it rewritten).
+- Checks pass (closed forms vs tensor 4e-15; 60°/120° periodicities; ±3θ circular phase;
+  moiré wavevectors identical for Δ and Δ+60°). Results summarized in `docs/shg_orientation.md`
+  and HISTORY.md Stage 6.
+- **Claude's next work** (branch `shg-bayes`, new files only): combine the process prior
+  and the SHG likelihood in one Bayesian branch choice; near-2H quadrupole regime.
 
 ### Scientific question
 Moiré-scale images fix the relative deformation J of two lattices only **up to the
@@ -91,9 +95,12 @@ Work on **your own branch** (`codex/<task>`), or a worktree; add **new files onl
 modify `results/`, `figures/`, `docs/index.html`, `HISTORY.md`, or any file listed in §2.
 Open a PR or leave a report file; Claude will merge.
 
-1. **Independent physics review of Stage 6** (`codex/review-shg`): once `shg-orientation`
-   is pushed, check `moiremap/shg.py` against first principles (D3h tensor, rotation,
-   circular basis, homodyne noise model). Write findings to `reviews/REVIEW_shg.md`.
+1. **Independent physics review of Stage 6** (`codex/review-shg`): check `moiremap/shg.py`
+   and `docs/shg_orientation.md` against first principles: D3h tensor and sign conventions,
+   rotation, circular basis, the CD formula −8 sin β sin 3Δ, the homodyne noise model
+   (variance 1/4 per quadrature), and the GLRT with nuisance orientation. Please also try to
+   **break the claims**: e.g. does adding local-field/Fresnel factors or a quadrupole term
+   change any "not identifiable" cell? Write findings to `reviews/REVIEW_shg.md`.
 2. **Unit tests for existing modules** (`codex/tests`): `tests/test_*.py` with pytest for
    `moire_period` (graphene/hBN ≈ 14.7 nm), `gpa_hetero` on noise-free images, the
    heterostrain band model at ε = 0 matching `bands.py`, and the moiré-image invariance
@@ -126,6 +133,11 @@ python scripts/evaluate_hetero.py                                       # ~1 min
 # Stage 5: JARVIS-DFT 2D (downloads ~5 MB from huggingface.co into data/)
 python scripts/jarvis_screening.py
 python scripts/zero_shot.py                                             # ~3 min
+
+# Stage 6: moiré + SHG (theory)
+python scripts/shg_identifiability.py      # ~5 min (SHG_TRIALS=120)
+FUSION_DEVICES=600 python scripts/shg_fusion.py   # ~1 min
+python scripts/shg_figures.py
 
 # Figures for the history page, then the site
 python scripts/history_figures.py

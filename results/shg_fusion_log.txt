@@ -1,0 +1,90 @@
+25/600 devices [2s]
+50/600 devices [4s]
+75/600 devices [5s]
+100/600 devices [7s]
+125/600 devices [9s]
+150/600 devices [11s]
+175/600 devices [13s]
+200/600 devices [14s]
+225/600 devices [16s]
+250/600 devices [18s]
+275/600 devices [19s]
+300/600 devices [21s]
+325/600 devices [23s]
+350/600 devices [25s]
+375/600 devices [27s]
+400/600 devices [28s]
+425/600 devices [30s]
+450/600 devices [32s]
+475/600 devices [34s]
+500/600 devices [36s]
+525/600 devices [37s]
+550/600 devices [39s]
+575/600 devices [41s]
+600/600 devices [43s]
+{
+ "0-1 deg": {
+  "n": 240,
+  "correct_branch_present": 1.0,
+  "moire_only_prior": 0.975,
+  "intensity|overlap|phase=0.00|N=100": 0.6791666666666667,
+  "intensity|overlap|phase=0.00|N=1000": 0.7041666666666667,
+  "intensity|overlap|phase=0.00|N=10000": 0.7458333333333333,
+  "intensity|overlap|phase=0.00|N=100000": 0.9291666666666667,
+  "cans|overlap|phase=0.00|N=100": 0.6958333333333333,
+  "cans|overlap|phase=0.00|N=1000": 0.6666666666666666,
+  "cans|overlap|phase=0.00|N=10000": 0.7625,
+  "cans|overlap|phase=0.00|N=100000": 0.9,
+  "cans|overlap|phase=0.79|N=100": 0.9708333333333333,
+  "cans|overlap|phase=0.79|N=1000": 1.0,
+  "cans|overlap|phase=0.79|N=10000": 1.0,
+  "cans|overlap|phase=0.79|N=100000": 1.0,
+  "intensity|separate|phase=0.00|N=100": 1.0,
+  "intensity|separate|phase=0.00|N=1000": 1.0,
+  "intensity|separate|phase=0.00|N=10000": 1.0,
+  "intensity|separate|phase=0.00|N=100000": 1.0
+ },
+ "1-2 deg": {
+  "n": 246,
+  "correct_branch_present": 1.0,
+  "moire_only_prior": 0.16666666666666666,
+  "intensity|overlap|phase=0.00|N=100": 0.5365853658536586,
+  "intensity|overlap|phase=0.00|N=1000": 0.556910569105691,
+  "intensity|overlap|phase=0.00|N=10000": 0.6910569105691057,
+  "intensity|overlap|phase=0.00|N=100000": 0.8373983739837398,
+  "cans|overlap|phase=0.00|N=100": 0.5487804878048781,
+  "cans|overlap|phase=0.00|N=1000": 0.6382113821138211,
+  "cans|overlap|phase=0.00|N=10000": 0.6260162601626016,
+  "cans|overlap|phase=0.00|N=100000": 0.8414634146341463,
+  "cans|overlap|phase=0.79|N=100": 0.9796747967479674,
+  "cans|overlap|phase=0.79|N=1000": 1.0,
+  "cans|overlap|phase=0.79|N=10000": 1.0,
+  "cans|overlap|phase=0.79|N=100000": 1.0,
+  "intensity|separate|phase=0.00|N=100": 1.0,
+  "intensity|separate|phase=0.00|N=1000": 1.0,
+  "intensity|separate|phase=0.00|N=10000": 1.0,
+  "intensity|separate|phase=0.00|N=100000": 1.0
+ },
+ "2-3 deg": {
+  "n": 114,
+  "correct_branch_present": 1.0,
+  "moire_only_prior": 0.15789473684210525,
+  "intensity|overlap|phase=0.00|N=100": 0.7017543859649122,
+  "intensity|overlap|phase=0.00|N=1000": 0.7456140350877193,
+  "intensity|overlap|phase=0.00|N=10000": 0.8421052631578947,
+  "intensity|overlap|phase=0.00|N=100000": 0.9385964912280702,
+  "cans|overlap|phase=0.00|N=100": 0.6578947368421053,
+  "cans|overlap|phase=0.00|N=1000": 0.7017543859649122,
+  "cans|overlap|phase=0.00|N=10000": 0.8421052631578947,
+  "cans|overlap|phase=0.00|N=100000": 0.9473684210526315,
+  "cans|overlap|phase=0.79|N=100": 0.9736842105263158,
+  "cans|overlap|phase=0.79|N=1000": 1.0,
+  "cans|overlap|phase=0.79|N=10000": 1.0,
+  "cans|overlap|phase=0.79|N=100000": 1.0,
+  "intensity|separate|phase=0.00|N=100": 1.0,
+  "intensity|separate|phase=0.00|N=1000": 1.0,
+  "intensity|separate|phase=0.00|N=10000": 1.0,
+  "intensity|separate|phase=0.00|N=100000": 1.0
+ }
+}
+done in 43s

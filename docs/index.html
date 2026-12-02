@@ -111,6 +111,7 @@
       <a href="https://github.com/juye0nn/moiremap">Code on GitHub</a>
       <a href="#results">Results</a>
       <a href="#materials">Real materials</a>
+      <a href="#shg">Moiré + SHG</a>
       <a href="history.html">How it evolved</a>
       <a href="#reproduce">Reproduce it</a>
     </div>
@@ -222,6 +223,30 @@
     </figure>
   </section>
 
+  <section id="shg">
+    <div class="col">
+      <h2>What moiré imaging cannot know, and what second-harmonic light can add</h2>
+      <p>A moiré image measures how one lattice is deformed relative to the other, but only up to the hexagonal lattice's symmetry. It cannot tell an aligned (R) stack from an anti-aligned (H) one, cannot see the twist direction of identical layers, and can confuse different combinations of twist and strain. Second-harmonic generation sees the atomic basis, not just the lattice. Motivated by the Cao lab's complex-amplitude SHG of centrosymmetric bilayers (arXiv:2601.08830) and SHG circular dichroism in MEMS-twisted hBN (Nature 632, 1038), this stage asks which SHG measurement resolves which ambiguity, and with how many photons. <strong>It is a theoretical analysis with synthetic data</strong>; no raw data from those papers were available.</p>
+    </div>
+    <figure class="wide">
+      <a href="figures/shg_patterns.png"><img src="figures/shg_patterns.png" alt="Polar plots of SHG intensity and complex amplitude for monolayers and R versus H bilayers" loading="lazy"></a>
+      <figcaption>Ordinary SHG intensity cannot tell a monolayer at 10° from one at 70°; the sign of the complex amplitude can. An R and an H bilayer give the same moiré but very different SHG.</figcaption>
+    </figure>
+    <figure class="wide">
+      <a href="figures/shg_identifiability.png"><img src="figures/shg_identifiability.png" alt="Matrix of photons needed to resolve each ambiguity with each SHG modality" loading="lazy"></a>
+      <figcaption>Photons per polarization setting for 95% correct decisions, from a likelihood-ratio test under shot-noise-limited detection. Grey cells cannot be resolved at any signal level.</figcaption>
+    </figure>
+    <div class="col">
+      <p>Some answers are exact symmetry statements. With identical layers and no interlayer phase, swapping the layers reverses the twist, so no measurement on the overlap can determine its sign; ordinary linear-polarization intensity never can. Circular dichroism goes as −8 sin β sin 3Δ: it needs an interlayer phase β, which matches the 2024 paper's observation that the dichroism vanishes at zero twist and depends on layer separation.</p>
+      <p>Fused with the moiremap pipeline on 600 simulated MoS<sub>2</sub>/WSe<sub>2</sub> images, SHG fixes the cases that the moiré cannot. Outside the near-aligned window, the moiré-only choice of twist/strain branch is right 16% of the time; with simulated SHG from exposed monolayer regions, or complex-amplitude SHG when the two materials' responses differ in phase, it is right 100% of the time. Inside the window the prior already works, and SHG on the overlap alone can make things worse, so the two should be combined rather than swapped.</p>
+      <p>Limits: ideal shot-noise-limited detection, a dipole-only bilayer model with free phase parameters, and no measured data. Twisted bilayer graphene keeps a C<sub>2z</sub> axis that suppresses the relevant quadrupole channel, so this applies to TMD and hBN stacks. Full write-up: <a href="https://github.com/juye0nn/moiremap/blob/main/docs/shg_orientation.md">docs/shg_orientation.md</a>.</p>
+    </div>
+    <figure class="wide">
+      <a href="figures/shg_fusion.png"><img src="figures/shg_fusion.png" alt="Correct branch choice versus twist for moiré only and with several SHG measurements" loading="lazy"></a>
+      <figcaption>Share of simulated MoS<sub>2</sub>/WSe<sub>2</sub> devices where the correct twist/strain branch is chosen, at 10<sup>3</sup> photons per setting.</figcaption>
+    </figure>
+  </section>
+
   <section>
     <div class="col">
       <h2>How it works</h2>
@@ -258,6 +283,9 @@ python scripts/train_unet.py --hetero --residual --out results/hetero_res.pt
 python scripts/evaluate_hetero.py
 python scripts/jarvis_screening.py      # downloads JARVIS-DFT 2D from Hugging Face
 python scripts/zero_shot.py
+python scripts/shg_identifiability.py
+python scripts/shg_fusion.py
+python scripts/shg_figures.py
 python scripts/build_site.py</code></pre>
     </div>
   </section>

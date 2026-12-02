@@ -1,0 +1,1002 @@
+{
+ "checks": {
+  "closed_forms_match_tensor_model_max_abs_err": 3.66205343881779e-15,
+  "monolayer_intensity_60deg_periodic": true,
+  "monolayer_amplitude_flips_sign_at_60deg": true,
+  "monolayer_amplitude_120deg_periodic": true,
+  "monolayer_parallel_intensity_is_cos2_3phi": true,
+  "circular_phase_slope_plus": 3.0000000000000004,
+  "circular_phase_slope_minus": -3.0000000000000004,
+  "moire_wavevectors_identical_for_D_and_D_plus_60": true
+ },
+ "photon_grid": [
+  10,
+  100,
+  1000,
+  10000,
+  100000,
+  1000000,
+  10000000,
+  100000000
+ ],
+ "trials": 120,
+ "rows": [
+  {
+   "task": "A_R_vs_H",
+   "case": "homobilayer, interlayer phase 0 rad",
+   "region": "overlap",
+   "modality": "intensity",
+   "noiseless_gap": 14.67256823752552,
+   "accuracy": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 10
+  },
+  {
+   "task": "A_R_vs_H",
+   "case": "homobilayer, interlayer phase 0 rad",
+   "region": "overlap",
+   "modality": "circular",
+   "noiseless_gap": 11.294948295518013,
+   "accuracy": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 10
+  },
+  {
+   "task": "A_R_vs_H",
+   "case": "homobilayer, interlayer phase 0 rad",
+   "region": "overlap",
+   "modality": "cans",
+   "noiseless_gap": 8.2374383189746,
+   "accuracy": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 10
+  },
+  {
+   "task": "A_R_vs_H",
+   "case": "homobilayer, interlayer phase 0 rad",
+   "region": "separate",
+   "modality": "intensity",
+   "noiseless_gap": 1.1479842069832904e-08,
+   "accuracy": [
+    0.55,
+    0.5083333333333333,
+    0.38333333333333336,
+    0.5,
+    0.4666666666666667,
+    0.4666666666666667,
+    0.5666666666666667,
+    0.49166666666666664
+   ],
+   "photons_for_95pct": null
+  },
+  {
+   "task": "A_R_vs_H",
+   "case": "homobilayer, interlayer phase 0 rad",
+   "region": "separate",
+   "modality": "circular",
+   "noiseless_gap": 0.0,
+   "accuracy": [
+    0.5166666666666667,
+    0.5583333333333333,
+    0.5416666666666666,
+    0.4666666666666667,
+    0.4583333333333333,
+    0.49166666666666664,
+    0.48333333333333334,
+    0.43333333333333335
+   ],
+   "photons_for_95pct": null
+  },
+  {
+   "task": "A_R_vs_H",
+   "case": "homobilayer, interlayer phase 0 rad",
+   "region": "separate",
+   "modality": "cans",
+   "noiseless_gap": 8.237438318974602,
+   "accuracy": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 10
+  },
+  {
+   "task": "A_R_vs_H",
+   "case": "homobilayer, interlayer phase 0.5 rad",
+   "region": "overlap",
+   "modality": "intensity",
+   "noiseless_gap": 12.88352292792536,
+   "accuracy": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 10
+  },
+  {
+   "task": "A_R_vs_H",
+   "case": "homobilayer, interlayer phase 0.5 rad",
+   "region": "overlap",
+   "modality": "circular",
+   "noiseless_gap": 9.912249661599997,
+   "accuracy": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 10
+  },
+  {
+   "task": "A_R_vs_H",
+   "case": "homobilayer, interlayer phase 0.5 rad",
+   "region": "overlap",
+   "modality": "cans",
+   "noiseless_gap": 8.237438318974602,
+   "accuracy": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 10
+  },
+  {
+   "task": "A_R_vs_H",
+   "case": "homobilayer, interlayer phase 0.5 rad",
+   "region": "separate",
+   "modality": "intensity",
+   "noiseless_gap": 1.1479842158481802e-08,
+   "accuracy": [
+    0.575,
+    0.5416666666666666,
+    0.475,
+    0.4666666666666667,
+    0.5333333333333333,
+    0.5583333333333333,
+    0.475,
+    0.39166666666666666
+   ],
+   "photons_for_95pct": null
+  },
+  {
+   "task": "A_R_vs_H",
+   "case": "homobilayer, interlayer phase 0.5 rad",
+   "region": "separate",
+   "modality": "circular",
+   "noiseless_gap": 0.0,
+   "accuracy": [
+    0.5333333333333333,
+    0.475,
+    0.4166666666666667,
+    0.525,
+    0.55,
+    0.475,
+    0.5333333333333333,
+    0.5416666666666666
+   ],
+   "photons_for_95pct": null
+  },
+  {
+   "task": "A_R_vs_H",
+   "case": "homobilayer, interlayer phase 0.5 rad",
+   "region": "separate",
+   "modality": "cans",
+   "noiseless_gap": 8.237438318974602,
+   "accuracy": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 10
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.00 rad",
+   "region": "overlap",
+   "modality": "intensity",
+   "noiseless_gap": 3.708912898226943e-09,
+   "accuracy": [
+    0.5333333333333333,
+    0.425,
+    0.5083333333333333,
+    0.475,
+    0.49166666666666664,
+    0.4583333333333333,
+    0.475,
+    0.39166666666666666
+   ],
+   "photons_for_95pct": null
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.00 rad",
+   "region": "overlap",
+   "modality": "circular",
+   "noiseless_gap": 0.0,
+   "accuracy": [
+    0.55,
+    0.48333333333333334,
+    0.5416666666666666,
+    0.4666666666666667,
+    0.5916666666666667,
+    0.5166666666666667,
+    0.44166666666666665,
+    0.49166666666666664
+   ],
+   "photons_for_95pct": null
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.00 rad",
+   "region": "overlap",
+   "modality": "cans",
+   "noiseless_gap": 5.376079199735825e-10,
+   "accuracy": [
+    0.55,
+    0.5083333333333333,
+    0.4583333333333333,
+    0.475,
+    0.475,
+    0.48333333333333334,
+    0.5416666666666666,
+    0.475
+   ],
+   "photons_for_95pct": null
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.00 rad",
+   "region": "separate",
+   "modality": "intensity",
+   "noiseless_gap": 0.3453841617573998,
+   "accuracy": [
+    0.8416666666666667,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.00 rad",
+   "region": "separate",
+   "modality": "circular",
+   "noiseless_gap": 0.0,
+   "accuracy": [
+    0.5333333333333333,
+    0.45,
+    0.5,
+    0.5166666666666667,
+    0.45,
+    0.48333333333333334,
+    0.475,
+    0.5833333333333334
+   ],
+   "photons_for_95pct": null
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.00 rad",
+   "region": "separate",
+   "modality": "cans",
+   "noiseless_gap": 0.3455274284191579,
+   "accuracy": [
+    0.8833333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.05 rad",
+   "region": "overlap",
+   "modality": "intensity",
+   "noiseless_gap": 3.7065909240146856e-09,
+   "accuracy": [
+    0.5166666666666667,
+    0.43333333333333335,
+    0.45,
+    0.49166666666666664,
+    0.5333333333333333,
+    0.39166666666666666,
+    0.49166666666666664,
+    0.4166666666666667
+   ],
+   "photons_for_95pct": null
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.05 rad",
+   "region": "overlap",
+   "modality": "circular",
+   "noiseless_gap": 0.03254956477703049,
+   "accuracy": [
+    0.5916666666666667,
+    0.5333333333333333,
+    0.5666666666666667,
+    0.8333333333333334,
+    0.9666666666666667,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100000
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.05 rad",
+   "region": "overlap",
+   "modality": "cans",
+   "noiseless_gap": 0.012214966900886633,
+   "accuracy": [
+    0.475,
+    0.575,
+    0.7416666666666667,
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100000
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.05 rad",
+   "region": "separate",
+   "modality": "intensity",
+   "noiseless_gap": 0.3453841617573997,
+   "accuracy": [
+    0.7833333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.05 rad",
+   "region": "separate",
+   "modality": "circular",
+   "noiseless_gap": 0.0,
+   "accuracy": [
+    0.4583333333333333,
+    0.5083333333333333,
+    0.6,
+    0.5583333333333333,
+    0.49166666666666664,
+    0.5,
+    0.5083333333333333,
+    0.4666666666666667
+   ],
+   "photons_for_95pct": null
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.05 rad",
+   "region": "separate",
+   "modality": "cans",
+   "noiseless_gap": 0.3455274284191579,
+   "accuracy": [
+    0.8333333333333334,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.50 rad",
+   "region": "overlap",
+   "modality": "intensity",
+   "noiseless_gap": 3.481708013960944e-09,
+   "accuracy": [
+    0.5333333333333333,
+    0.5083333333333333,
+    0.5,
+    0.49166666666666664,
+    0.48333333333333334,
+    0.5666666666666667,
+    0.5,
+    0.5
+   ],
+   "photons_for_95pct": null
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.50 rad",
+   "region": "overlap",
+   "modality": "circular",
+   "noiseless_gap": 0.3122319328688249,
+   "accuracy": [
+    0.525,
+    0.6916666666666667,
+    0.9583333333333334,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 1000
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.50 rad",
+   "region": "overlap",
+   "modality": "cans",
+   "noiseless_gap": 0.12089383965245994,
+   "accuracy": [
+    0.6583333333333333,
+    0.9083333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 1000
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.50 rad",
+   "region": "separate",
+   "modality": "intensity",
+   "noiseless_gap": 0.3453841617574007,
+   "accuracy": [
+    0.8583333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.50 rad",
+   "region": "separate",
+   "modality": "circular",
+   "noiseless_gap": 0.0,
+   "accuracy": [
+    0.5,
+    0.49166666666666664,
+    0.5583333333333333,
+    0.44166666666666665,
+    0.4666666666666667,
+    0.6166666666666667,
+    0.48333333333333334,
+    0.45
+   ],
+   "photons_for_95pct": null
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 0.50 rad",
+   "region": "separate",
+   "modality": "cans",
+   "noiseless_gap": 0.3455274284191564,
+   "accuracy": [
+    0.8916666666666667,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 1.57 rad",
+   "region": "overlap",
+   "modality": "intensity",
+   "noiseless_gap": 1.852918169598918e-09,
+   "accuracy": [
+    0.49166666666666664,
+    0.5916666666666667,
+    0.5,
+    0.5333333333333333,
+    0.5083333333333333,
+    0.48333333333333334,
+    0.4,
+    0.49166666666666664
+   ],
+   "photons_for_95pct": null
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 1.57 rad",
+   "region": "overlap",
+   "modality": "circular",
+   "noiseless_gap": 0.6512626210482206,
+   "accuracy": [
+    0.7166666666666667,
+    0.9083333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 1000
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 1.57 rad",
+   "region": "overlap",
+   "modality": "cans",
+   "noiseless_gap": 0.3455274284191563,
+   "accuracy": [
+    0.9,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 1.57 rad",
+   "region": "separate",
+   "modality": "intensity",
+   "noiseless_gap": 0.3453841617573998,
+   "accuracy": [
+    0.8333333333333334,
+    0.9916666666666667,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 1.57 rad",
+   "region": "separate",
+   "modality": "circular",
+   "noiseless_gap": 0.0,
+   "accuracy": [
+    0.48333333333333334,
+    0.44166666666666665,
+    0.38333333333333336,
+    0.5333333333333333,
+    0.5416666666666666,
+    0.4666666666666667,
+    0.49166666666666664,
+    0.5833333333333334
+   ],
+   "photons_for_95pct": null
+  },
+  {
+   "task": "B_twist_sign",
+   "case": "homobilayer, interlayer phase 1.57 rad",
+   "region": "separate",
+   "modality": "cans",
+   "noiseless_gap": 0.34552742841915784,
+   "accuracy": [
+    0.9166666666666666,
+    0.9916666666666667,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 0.00 rad",
+   "region": "overlap",
+   "modality": "intensity",
+   "noiseless_gap": 0.025258829266629663,
+   "accuracy": [
+    0.625,
+    0.7916666666666666,
+    0.825,
+    0.9166666666666666,
+    0.9916666666666667,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100000
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 0.00 rad",
+   "region": "overlap",
+   "modality": "circular",
+   "noiseless_gap": 0.019444255835330698,
+   "accuracy": [
+    0.6083333333333333,
+    0.65,
+    0.75,
+    0.8333333333333334,
+    0.9416666666666667,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 1000000
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 0.00 rad",
+   "region": "overlap",
+   "modality": "cans",
+   "noiseless_gap": 0.007295854849967634,
+   "accuracy": [
+    0.6,
+    0.775,
+    0.775,
+    0.925,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100000
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 0.00 rad",
+   "region": "separate",
+   "modality": "intensity",
+   "noiseless_gap": 0.3751754075639438,
+   "accuracy": [
+    0.8666666666666667,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 0.00 rad",
+   "region": "separate",
+   "modality": "circular",
+   "noiseless_gap": 0.0,
+   "accuracy": [
+    0.55,
+    0.5333333333333333,
+    0.475,
+    0.49166666666666664,
+    0.5833333333333334,
+    0.5666666666666667,
+    0.525,
+    0.45
+   ],
+   "photons_for_95pct": null
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 0.00 rad",
+   "region": "separate",
+   "modality": "cans",
+   "noiseless_gap": 0.3753590844791021,
+   "accuracy": [
+    0.8833333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 0.79 rad",
+   "region": "overlap",
+   "modality": "intensity",
+   "noiseless_gap": 0.02062374773444009,
+   "accuracy": [
+    0.5083333333333333,
+    0.625,
+    0.825,
+    0.9333333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100000
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 0.79 rad",
+   "region": "overlap",
+   "modality": "circular",
+   "noiseless_gap": 0.5002338767519129,
+   "accuracy": [
+    0.625,
+    0.9083333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 1000
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 0.79 rad",
+   "region": "overlap",
+   "modality": "cans",
+   "noiseless_gap": 0.20323549310455666,
+   "accuracy": [
+    0.85,
+    0.9916666666666667,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 0.79 rad",
+   "region": "separate",
+   "modality": "intensity",
+   "noiseless_gap": 0.3751754075639438,
+   "accuracy": [
+    0.8666666666666667,
+    0.9916666666666667,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 0.79 rad",
+   "region": "separate",
+   "modality": "circular",
+   "noiseless_gap": 0.0,
+   "accuracy": [
+    0.48333333333333334,
+    0.55,
+    0.44166666666666665,
+    0.44166666666666665,
+    0.5166666666666667,
+    0.44166666666666665,
+    0.5166666666666667,
+    0.45
+   ],
+   "photons_for_95pct": null
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 0.79 rad",
+   "region": "separate",
+   "modality": "cans",
+   "noiseless_gap": 0.37535908447910243,
+   "accuracy": [
+    0.8666666666666667,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 1.57 rad",
+   "region": "overlap",
+   "modality": "intensity",
+   "noiseless_gap": 0.014583191876502413,
+   "accuracy": [
+    0.55,
+    0.625,
+    0.7833333333333333,
+    0.95,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 10000
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 1.57 rad",
+   "region": "overlap",
+   "modality": "circular",
+   "noiseless_gap": 0.310354126894692,
+   "accuracy": [
+    0.4666666666666667,
+    0.7416666666666667,
+    0.9916666666666667,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 1000
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 1.57 rad",
+   "region": "overlap",
+   "modality": "cans",
+   "noiseless_gap": 0.37535908447910227,
+   "accuracy": [
+    0.825,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 1.57 rad",
+   "region": "separate",
+   "modality": "intensity",
+   "noiseless_gap": 0.3751754075639438,
+   "accuracy": [
+    0.8916666666666667,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 1.57 rad",
+   "region": "separate",
+   "modality": "circular",
+   "noiseless_gap": 0.0,
+   "accuracy": [
+    0.45,
+    0.475,
+    0.475,
+    0.5166666666666667,
+    0.45,
+    0.525,
+    0.4583333333333333,
+    0.43333333333333335
+   ],
+   "photons_for_95pct": null
+  },
+  {
+   "task": "C_branch_MoS2_WSe2",
+   "case": "|r|=1, phase difference 1.57 rad",
+   "region": "separate",
+   "modality": "cans",
+   "noiseless_gap": 0.37535908447910243,
+   "accuracy": [
+    0.8833333333333333,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "photons_for_95pct": 100
+  }
+ ],
+ "near_2H_crossover_deg": {
+  "bilayer 2H-TMD (QSHG ~1e-4 of monolayer)": 0.191,
+  "bilayer hBN (QSHG ~1e-5 of monolayer)": 0.06
+ },
+ "note": "theoretical/synthetic; shot-noise-limited ideal detection"
+}
