@@ -43,9 +43,21 @@ def _find_peaks(img, min_r=3):
     return peaks
 
 
-def _assign(k1, k2):
-    """Pick atomic vectors (g_a, g_b) for the two moire peaks; return them and J0."""
-    gs = list(G_VECS) + list(-G_VECS)
+def _assign(k1, k2, G=G_VECS, dil=None, prior=None):
+    """Pick atomic vectors (g_a, g_b) for the two moire peaks; return them and J0.
+
+    Homobilayer (dil=None): twist sign is invisible, so take twist > 0 and the
+    least-strained branch. Heterobilayer (dil = known mismatch): pick the branch
+    whose symmetric part is closest to dil * I; the sign of twist is then
+    determined (J and -J differ in dilation).
+
+    Moire-scale data fix J only up to the lattice's point group, so different
+    (twist, strain) pairs can give the same image. With prior = (sigma_strain,
+    sigma_twist_rad) the branch is chosen by
+        (|sym(J) - dil I| / sigma_strain)^2 + (twist / sigma_twist)^2,
+    i.e. the one most consistent with the expected process window.
+    """
+    gs = list(G) + list(-G)
     K = np.stack([k1, k2], 1)                          # 2x2, columns, rad/nm
     best = None
     for a in range(6):
@@ -56,9 +68,14 @@ def _assign(k1, k2):
             JT = K @ np.linalg.inv(Gm)
             J = JT.T
             twist = (J[1, 0] - J[0, 1]) / 2
-            strain = np.linalg.norm((J + J.T) / 2)
-            if twist <= 0:
-                continue
+            if dil is None:
+                strain = np.linalg.norm((J + J.T) / 2)
+                if twist <= 0:
+                    continue
+            else:
+                strain = np.linalg.norm((J + J.T) / 2 - dil * np.eye(2))
+                if prior is not None:
+                    strain = (strain / prior[0]) ** 2 + (twist / prior[1]) ** 2
             if best is None or strain < best[0]:
                 best = (strain, a, b, J)
     _, a, b, J = best
@@ -66,12 +83,27 @@ def _assign(k1, k2):
 
 
 def gpa(img, sigma_k=3.0, fov=FOV_NM):
-    """Return (4, n, n) maps [twist deg, exx %, eyy %, exy %]."""
+    """Homobilayer: (4, n, n) maps [twist deg, exx %, eyy %, exy %]."""
+    return maps_from_J(gpa_J(img, sigma_k, fov))
+
+
+def gpa_hetero(img, info, sigma_k=3.0, fov=FOV_NM):
+    """Heterobilayer: maps [signed twist deg, process exx, eyy, exy %].
+
+    info: pair dict from moiremap.hetero.pair_info (lattice, mismatch, process window).
+    """
+    from .simulate import recip_vectors
+    from .hetero import maps, process_prior
+    d = info["d_nom"]
+    return maps(gpa_J(img, sigma_k, fov, recip_vectors(info["a1_nm"]), d, process_prior(info)), d)
+
+
+def gpa_J(img, sigma_k=3.0, fov=FOV_NM, G=G_VECS, dil=None, prior=None):
+    """Local displacement-gradient field J (2, 2, n, n) from a moire image."""
     n = img.shape[0]
-    px = fov / n
     to_rad_nm = 2 * np.pi / fov                         # cycles/image -> rad/nm
     p1, p2 = _find_peaks(img)
-    Gm, _ = _assign(p1 * to_rad_nm, p2 * to_rad_nm)
+    Gm, _ = _assign(p1 * to_rad_nm, p2 * to_rad_nm, G, dil, prior)
     F = np.fft.fft2(img - img.mean())
     f = np.fft.fftfreq(n) * n                           # cycles per image
     FX, FY = np.meshgrid(f, f)
@@ -87,5 +119,4 @@ def gpa(img, sigma_k=3.0, fov=FOV_NM):
     K = np.stack(kloc, 1)                               # (2 comps, 2 peaks, n, n)
     Ginv = np.linalg.inv(Gm)
     JT = np.einsum("cpij,pq->cqij", K, Ginv)            # J^T(r)
-    J = np.transpose(JT, (1, 0, 2, 3))
-    return maps_from_J(J)
+    return np.transpose(JT, (1, 0, 2, 3))

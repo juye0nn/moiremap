@@ -57,12 +57,17 @@ def _unused_random_field(n, corr_px, rng):
 def sample_sample(rng, n=N_PIX, fov=FOV_NM, theta_range=(0.95, 1.35),
                   eps_max=0.005, disorder_max_deg=0.1):
     """Draw one 'device': returns displacement u (2,n,n) and ground truth J (2,2,n,n)."""
-    px = fov / n
     th = np.radians(rng.uniform(*theta_range))
     eps, phi = rng.uniform(0, eps_max), rng.uniform(0, np.pi)
     R = np.array([[np.cos(phi), -np.sin(phi)], [np.sin(phi), np.cos(phi)]])
     E0 = eps * R @ np.diag([1, -NU]) @ R.T
     J0 = E0 + th * np.array([[0, -1], [1, 0]])
+    return field_from_J0(rng, J0, n, fov, disorder_max_deg)
+
+
+def field_from_J0(rng, J0, n=N_PIX, fov=FOV_NM, disorder_max_deg=0.1, registry_nm=A_NM):
+    """Displacement u and exact gradient J for mean gradient J0 plus smooth disorder."""
+    px = fov / n
     # disorder: twist puddles (stream function psi -> pure local rotation) plus
     # strain puddles (independent random displacement components)
     sig = np.radians(rng.uniform(0, disorder_max_deg))   # RMS local-twist variation (rad)
@@ -91,7 +96,7 @@ def sample_sample(rng, n=N_PIX, fov=FOV_NM, theta_range=(0.95, 1.35),
         J[c, 1] += np.fft.ifft2(F * 1j * KY).real
     X, Y = _grid(n, fov)
     u = np.stack([J0[0, 0] * X + J0[0, 1] * Y, J0[1, 0] * X + J0[1, 1] * Y]) + du
-    u += rng.uniform(0, A_NM, 2)[:, None, None]          # random registry
+    u += rng.uniform(0, registry_nm, 2)[:, None, None]   # random registry
     return u, J
 
 
@@ -101,8 +106,15 @@ def maps_from_J(J):
     return np.stack([tw, 100 * J[0, 0], 100 * J[1, 1], 50 * (J[0, 1] + J[1, 0])]).astype(np.float32)
 
 
-def render(u):
-    return sum(np.cos(g[0] * u[0] + g[1] * u[1]) for g in G_VECS)
+def recip_vectors(a_nm=A_NM):
+    g = 4 * np.pi / (np.sqrt(3) * a_nm)
+    ang = np.radians([90, 210, 330])
+    return g * np.stack([np.cos(ang), np.sin(ang)], 1)
+
+
+def render(u, a_nm=A_NM):
+    G = G_VECS if a_nm == A_NM else recip_vectors(a_nm)
+    return sum(np.cos(g[0] * u[0] + g[1] * u[1]) for g in G)
 
 
 def degrade(img, noise, rng):

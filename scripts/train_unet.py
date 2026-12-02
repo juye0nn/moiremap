@@ -4,6 +4,7 @@ Train the U-Net on simulated disordered moire images.
     python scripts/train_unet.py --n-train 2500 --epochs 16                       # image only
     python scripts/train_unet.py --hybrid --out results/hybrid.pt              # image + GPA maps
     python scripts/train_unet.py --hybrid --residual --out results/hybrid_res.pt   # GPA + learned correction
+    python scripts/train_unet.py --hetero --residual --out results/hetero_res.pt   # heterobilayers, real materials
 
 Loss: MSE warm-up (stable means), then heteroscedastic Gaussian NLL (learns
 per-pixel uncertainty). Checkpoints every epoch to results/unet.pt.
@@ -28,18 +29,28 @@ if __name__ == "__main__":
     ap.add_argument("--out", default="results/unet.pt")
     ap.add_argument("--hybrid", action="store_true", help="add GPA maps as input channels")
     ap.add_argument("--residual", action="store_true", help="hybrid: predict a correction to GPA")
+    ap.add_argument("--hetero", action="store_true",
+                    help="heterobilayers from real lattice constants; targets = twist + process strain")
     args = ap.parse_args()
 
     t0 = time.time()
-    X, Y = make_dataset(args.n_train, seed=1)
-    Xv, Yv = make_dataset(args.n_val, seed=2)
-    if args.hybrid:
-        X, Xv = gpa_channels(X[:, 0]), gpa_channels(Xv[:, 0])
-    norm = lambda Y: (Y - T_MEAN[None, :, None, None]) / T_STD[None, :, None, None]
+    if args.hetero:
+        from moiremap import hetero
+        X, Y, P, infos = hetero.make_dataset(args.n_train, seed=11)
+        Xv, Yv, Pv, _ = hetero.make_dataset(args.n_val, seed=12)
+        X, Xv = hetero.hybrid_channels(X, P, infos), hetero.hybrid_channels(Xv, Pv, infos)
+        M, S = hetero.H_MEAN, hetero.H_STD
+    else:
+        X, Y = make_dataset(args.n_train, seed=1)
+        Xv, Yv = make_dataset(args.n_val, seed=2)
+        if args.hybrid:
+            X, Xv = gpa_channels(X[:, 0]), gpa_channels(Xv[:, 0])
+        M, S = T_MEAN, T_STD
+    norm = lambda Y: (Y - M[None, :, None, None]) / S[None, :, None, None]
     X, Y, Xv, Yv = map(torch.tensor, (X, norm(Y), Xv, norm(Yv)))
     print(f"data: {len(X)} train / {len(Xv)} val in {time.time()-t0:.0f}s", flush=True)
 
-    model = MoireUNet(in_ch=5 if args.hybrid else 1, residual=args.residual)
+    model = MoireUNet(in_ch=6 if args.hetero else (5 if args.hybrid else 1), residual=args.residual)
     opt = torch.optim.AdamW(model.parameters(), lr=2e-3, weight_decay=1e-4)
     steps = args.epochs * (len(X) // args.bs)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=2e-3, total_steps=steps, pct_start=0.1)
@@ -61,7 +72,7 @@ if __name__ == "__main__":
         model.eval()
         with torch.no_grad():
             mus = torch.cat([model(Xv[i:i+50])[0] for i in range(0, len(Xv), 50)])
-        mae = ((mus - Yv).abs().mean((0, 2, 3)) * torch.tensor(T_STD)).numpy()
+        mae = ((mus - Yv).abs().mean((0, 2, 3)) * torch.tensor(S)).numpy()
         hist.append({"epoch": ep + 1, "loss": float(loss.detach()), "val_mae": mae.round(5).tolist()})
         print(f"epoch {ep+1:2d} [{time.time()-t:.0f}s] loss {loss.item():.4f}  val MAE: "
               f"twist {mae[0]:.4f} deg, exx {mae[1]:.4f}%, eyy {mae[2]:.4f}%, exy {mae[3]:.4f}%",

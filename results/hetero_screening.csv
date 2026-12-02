@@ -1,0 +1,16 @@
+pair,a1_A,a2_A,mismatch_pct,period_aligned_nm,period_1deg_nm,period_change_per_0.1pct_strain_aligned_pct,period_change_per_0.1pct_strain_1deg_pct,moire_resolvable_first_order,studied
+graphene/hBN,2.462,2.504,1.71,14.68,10.22,-5.53,-2.77,True,True
+graphene/MoS2,2.462,3.166,28.59,1.11,1.1,-0.35,-0.35,False,False
+graphene/WS2,2.462,3.153,28.07,1.12,1.12,-0.35,-0.35,False,False
+graphene/MoSe2,2.462,3.288,33.55,0.98,0.98,-0.3,-0.3,False,False
+graphene/WSe2,2.462,3.282,33.31,0.99,0.98,-0.3,-0.3,False,False
+hBN/MoS2,2.504,3.166,26.44,1.2,1.19,-0.38,-0.37,False,False
+hBN/WS2,2.504,3.153,25.92,1.22,1.21,-0.38,-0.38,False,False
+hBN/MoSe2,2.504,3.288,31.31,1.05,1.05,-0.32,-0.32,False,False
+hBN/WSe2,2.504,3.282,31.07,1.06,1.05,-0.32,-0.32,False,False
+WS2/MoS2,3.153,3.166,0.41,76.79,17.62,-19.5,-1.35,True,True
+MoS2/MoSe2,3.166,3.288,3.85,8.53,7.75,-2.53,-2.09,True,True
+MoS2/WSe2,3.166,3.282,3.66,8.96,8.06,-2.65,-2.16,True,True
+WS2/MoSe2,3.153,3.288,4.28,7.68,7.09,-2.28,-1.95,True,True
+WS2/WSe2,3.153,3.282,4.09,8.02,7.36,-2.38,-2.01,True,True
+WSe2/MoSe2,3.282,3.288,0.18,179.85,18.72,-35.34,-0.7,True,False

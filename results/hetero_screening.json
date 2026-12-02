@@ -1,0 +1,191 @@
+{
+ "pairs": [
+  {
+   "pair": "graphene/hBN",
+   "a1_A": 2.462,
+   "a2_A": 2.504,
+   "mismatch_pct": 1.71,
+   "period_aligned_nm": 14.68,
+   "period_1deg_nm": 10.22,
+   "period_change_per_0.1pct_strain_aligned_pct": -5.53,
+   "period_change_per_0.1pct_strain_1deg_pct": -2.77,
+   "moire_resolvable_first_order": true,
+   "studied": true
+  },
+  {
+   "pair": "graphene/MoS2",
+   "a1_A": 2.462,
+   "a2_A": 3.166,
+   "mismatch_pct": 28.59,
+   "period_aligned_nm": 1.11,
+   "period_1deg_nm": 1.1,
+   "period_change_per_0.1pct_strain_aligned_pct": -0.35,
+   "period_change_per_0.1pct_strain_1deg_pct": -0.35,
+   "moire_resolvable_first_order": false,
+   "studied": false
+  },
+  {
+   "pair": "graphene/WS2",
+   "a1_A": 2.462,
+   "a2_A": 3.153,
+   "mismatch_pct": 28.07,
+   "period_aligned_nm": 1.12,
+   "period_1deg_nm": 1.12,
+   "period_change_per_0.1pct_strain_aligned_pct": -0.35,
+   "period_change_per_0.1pct_strain_1deg_pct": -0.35,
+   "moire_resolvable_first_order": false,
+   "studied": false
+  },
+  {
+   "pair": "graphene/MoSe2",
+   "a1_A": 2.462,
+   "a2_A": 3.288,
+   "mismatch_pct": 33.55,
+   "period_aligned_nm": 0.98,
+   "period_1deg_nm": 0.98,
+   "period_change_per_0.1pct_strain_aligned_pct": -0.3,
+   "period_change_per_0.1pct_strain_1deg_pct": -0.3,
+   "moire_resolvable_first_order": false,
+   "studied": false
+  },
+  {
+   "pair": "graphene/WSe2",
+   "a1_A": 2.462,
+   "a2_A": 3.282,
+   "mismatch_pct": 33.31,
+   "period_aligned_nm": 0.99,
+   "period_1deg_nm": 0.98,
+   "period_change_per_0.1pct_strain_aligned_pct": -0.3,
+   "period_change_per_0.1pct_strain_1deg_pct": -0.3,
+   "moire_resolvable_first_order": false,
+   "studied": false
+  },
+  {
+   "pair": "hBN/MoS2",
+   "a1_A": 2.504,
+   "a2_A": 3.166,
+   "mismatch_pct": 26.44,
+   "period_aligned_nm": 1.2,
+   "period_1deg_nm": 1.19,
+   "period_change_per_0.1pct_strain_aligned_pct": -0.38,
+   "period_change_per_0.1pct_strain_1deg_pct": -0.37,
+   "moire_resolvable_first_order": false,
+   "studied": false
+  },
+  {
+   "pair": "hBN/WS2",
+   "a1_A": 2.504,
+   "a2_A": 3.153,
+   "mismatch_pct": 25.92,
+   "period_aligned_nm": 1.22,
+   "period_1deg_nm": 1.21,
+   "period_change_per_0.1pct_strain_aligned_pct": -0.38,
+   "period_change_per_0.1pct_strain_1deg_pct": -0.38,
+   "moire_resolvable_first_order": false,
+   "studied": false
+  },
+  {
+   "pair": "hBN/MoSe2",
+   "a1_A": 2.504,
+   "a2_A": 3.288,
+   "mismatch_pct": 31.31,
+   "period_aligned_nm": 1.05,
+   "period_1deg_nm": 1.05,
+   "period_change_per_0.1pct_strain_aligned_pct": -0.32,
+   "period_change_per_0.1pct_strain_1deg_pct": -0.32,
+   "moire_resolvable_first_order": false,
+   "studied": false
+  },
+  {
+   "pair": "hBN/WSe2",
+   "a1_A": 2.504,
+   "a2_A": 3.282,
+   "mismatch_pct": 31.07,
+   "period_aligned_nm": 1.06,
+   "period_1deg_nm": 1.05,
+   "period_change_per_0.1pct_strain_aligned_pct": -0.32,
+   "period_change_per_0.1pct_strain_1deg_pct": -0.32,
+   "moire_resolvable_first_order": false,
+   "studied": false
+  },
+  {
+   "pair": "WS2/MoS2",
+   "a1_A": 3.153,
+   "a2_A": 3.166,
+   "mismatch_pct": 0.41,
+   "period_aligned_nm": 76.79,
+   "period_1deg_nm": 17.62,
+   "period_change_per_0.1pct_strain_aligned_pct": -19.5,
+   "period_change_per_0.1pct_strain_1deg_pct": -1.35,
+   "moire_resolvable_first_order": true,
+   "studied": true
+  },
+  {
+   "pair": "MoS2/MoSe2",
+   "a1_A": 3.166,
+   "a2_A": 3.288,
+   "mismatch_pct": 3.85,
+   "period_aligned_nm": 8.53,
+   "period_1deg_nm": 7.75,
+   "period_change_per_0.1pct_strain_aligned_pct": -2.53,
+   "period_change_per_0.1pct_strain_1deg_pct": -2.09,
+   "moire_resolvable_first_order": true,
+   "studied": true
+  },
+  {
+   "pair": "MoS2/WSe2",
+   "a1_A": 3.166,
+   "a2_A": 3.282,
+   "mismatch_pct": 3.66,
+   "period_aligned_nm": 8.96,
+   "period_1deg_nm": 8.06,
+   "period_change_per_0.1pct_strain_aligned_pct": -2.65,
+   "period_change_per_0.1pct_strain_1deg_pct": -2.16,
+   "moire_resolvable_first_order": true,
+   "studied": true
+  },
+  {
+   "pair": "WS2/MoSe2",
+   "a1_A": 3.153,
+   "a2_A": 3.288,
+   "mismatch_pct": 4.28,
+   "period_aligned_nm": 7.68,
+   "period_1deg_nm": 7.09,
+   "period_change_per_0.1pct_strain_aligned_pct": -2.28,
+   "period_change_per_0.1pct_strain_1deg_pct": -1.95,
+   "moire_resolvable_first_order": true,
+   "studied": true
+  },
+  {
+   "pair": "WS2/WSe2",
+   "a1_A": 3.153,
+   "a2_A": 3.282,
+   "mismatch_pct": 4.09,
+   "period_aligned_nm": 8.02,
+   "period_1deg_nm": 7.36,
+   "period_change_per_0.1pct_strain_aligned_pct": -2.38,
+   "period_change_per_0.1pct_strain_1deg_pct": -2.01,
+   "moire_resolvable_first_order": true,
+   "studied": true
+  },
+  {
+   "pair": "WSe2/MoSe2",
+   "a1_A": 3.282,
+   "a2_A": 3.288,
+   "mismatch_pct": 0.18,
+   "period_aligned_nm": 179.85,
+   "period_1deg_nm": 18.72,
+   "period_change_per_0.1pct_strain_aligned_pct": -35.34,
+   "period_change_per_0.1pct_strain_1deg_pct": -0.7,
+   "moire_resolvable_first_order": true,
+   "studied": false
+  }
+ ],
+ "mocvd_case": {
+  "WS2/WSe2 aligned period, relaxed lattice constants (nm)": 8.02,
+  "WS2/WSe2 aligned period, MOCVD-measured lattice constants (nm)": 10.44,
+  "relative change (%)": 30.2,
+  "lattice-constant change of WS2 (%)": 0.92,
+  "source": "arXiv:1801.08053"
+ }
+}
