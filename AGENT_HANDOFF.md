@@ -21,7 +21,7 @@ multi-degree-of-freedom control of two-dimensional materials*, Nature 632, 1038 
 | 3 | Heterostrain band model | 0.1% heterostrain widens flat bands ~5× | `moiremap/{bands,strain}.py`, `scripts/strain_phase_diagram.py` |
 | 4 | Real-material heterobilayers, process strain | MOCVD WS2/WSe2 case: −0.883% ± 0.042% recovered vs −0.884%; GPA needs a process-window prior (point-group ambiguity) | `moiremap/{materials,hetero}.py`, `scripts/{hetero_screening,evaluate_hetero}.py` |
 | 5 | JARVIS-DFT 2D screening (Hugging Face) | 9,109 imageable stacks; DFT vs measured lattice constants differ up to 1.3%; zero-shot accuracy transfers, coverage restored by simulation recalibration | `scripts/{jarvis_screening,zero_shot}.py` |
-| 6 | Moiré + SHG identifiability (theory, synthetic) | R/H, twist sign and point-group branches: which SHG modality resolves each, photon budgets; fusion with GPA: 16% → 97–100% correct branch outside the window | `moiremap/shg.py`, `scripts/shg_{identifiability,fusion,figures}.py`, `docs/shg_orientation.md` |
+| 6 | Moiré + SHG identifiability (theory, synthetic) | R/H, twist sign and point-group branches: which SHG modality resolves each, photon budgets; fair comparison (same candidates): moiré-only 36% (window prior) / 57% (flat) → 100% with informative SHG outside the window; Bayes keeps 98–100% inside | `moiremap/shg.py`, `scripts/shg_{identifiability,fusion,figures}.py`, `docs/shg_orientation.md` |
 
 Everything is **simulated or derived from published constants**. No experimental images
 have been analyzed. Do not describe any result as experimentally validated.
@@ -39,8 +39,9 @@ have been analyzed. Do not describe any result as experimentally validated.
 - Checks pass (closed forms vs tensor 4e-15; 60°/120° periodicities; ±3θ circular phase;
   moiré wavevectors identical for Δ and Δ+60°). Results summarized in `docs/shg_orientation.md`
   and HISTORY.md Stage 6.
-- **Claude's next work** (branch `shg-bayes`, new files only): combine the process prior
-  and the SHG likelihood in one Bayesian branch choice; near-2H quadrupole regime.
+- Stage 6c (branch `shg-bayes`, merged): Bayesian prior × SHG; found and corrected an unfair
+  baseline in the first fusion run (`scripts/shg_fusion.py` now marked superseded).
+- Open: near-2H quadrupole regime beyond the order-of-magnitude estimate (needs the SI tensor).
 
 ### Scientific question
 Moiré-scale images fix the relative deformation J of two lattices only **up to the
@@ -136,8 +137,9 @@ python scripts/zero_shot.py                                             # ~3 min
 
 # Stage 6: moiré + SHG (theory)
 python scripts/shg_identifiability.py      # ~5 min (SHG_TRIALS=120)
-FUSION_DEVICES=600 python scripts/shg_fusion.py   # ~1 min
+FUSION_DEVICES=600 python scripts/shg_fusion.py   # ~1 min (superseded first run, kept for the record)
 python scripts/shg_figures.py
+python scripts/shg_bayes.py                          # ~20 s, fair comparison + Bayes
 
 # Figures for the history page, then the site
 python scripts/history_figures.py

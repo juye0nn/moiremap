@@ -21,18 +21,27 @@ model built from the D3h nonlinear tensor and a shot-noise-limited likelihood-ra
 we determine **which SHG modality resolves which ambiguity, and with how many photons**.
 We then **fuse SHG with the moiremap pipeline** on simulated MoS₂/WSe₂ images.
 
-**Main result.** Outside the near-aligned window, moiré imaging with the process-window
-prior picks the correct branch only **~16%** of the time (twist 1–3°). Adding a simulated
-SHG measurement raises this to **97–100%** (twist 1–3°, 10²–10³ photons per setting).
-This needs one of two asymmetries:
+**Main result.** Outside the near-aligned window (twist 1–3°), moiré imaging picks the
+correct branch **36%** of the time with Stage 4's process-window prior, or **57%** with a
+flat prior over the plausible window. Adding a simulated SHG measurement raises this to
+**100%** at 10³ photons per setting (n = 378 simulated devices). Every rule chooses among
+the same strain-plausible branches. This needs one of two asymmetries:
 
 1. **Exposed monolayer regions** of each layer, measured with ordinary polarization-resolved
    intensity; or
 2. **complex-amplitude (homodyne) SHG** on the overlap region, provided the two layers'
    nonlinear responses differ in phase.
 
-Without either, SHG on the overlap stays ambiguous (54–84%). For homobilayers with no
+Without either, SHG on the overlap stays weak (58–65%). For homobilayers with no
 interlayer phase, **no optical measurement on the overlap can determine the twist sign at all.**
+Combining the prior and the SHG likelihood (Bayes) keeps 98–100% inside the window for
+every modality.
+
+> **Correction (Stage 6c).** An earlier version reported "16% → 97–100%". That moiré-only
+> baseline chose among *all* branches, while the SHG rule chose only among strain-plausible
+> ones. The baseline was therefore given less information. The fair comparison above gives
+> both rules the same candidates (`scripts/shg_bayes.py`). The earlier result is kept as
+> `results/shg_fusion.json`.
 
 ## Background from the two papers (what we used, and only that)
 
@@ -111,30 +120,37 @@ through its reported relative strength.
     differ (10² photons), but needs 10⁵ when they don't.
   - Separate monolayers: 10².
 
-### 2. Fusion with the moiré pipeline
-![Fusion](../figures/shg_fusion.png)
+### 2. Fusion with the moiré pipeline (fair comparison, `scripts/shg_bayes.py`)
+![Bayes](../figures/shg_bayes.png)
 
 - **Setup:**
   - 600 simulated MoS₂/WSe₂ devices: twist up to 3°, isotropic process strain −30…+15% of
     the mismatch, anisotropic strain, mild disorder, image noise 0.5.
-  - GPA's two strongest moiré peaks are mapped to every point-group branch. Each image has
-    1–3 strain-plausible branches (1.8 on average).
-  - The moiré-only rule is Stage 4's process-window prior. The fused rule picks the
-    plausible branch with the highest SHG likelihood.
-  - Stacking is assumed R-type here, since R vs H is covered in section 1.
+  - GPA's two strongest moiré peaks are mapped to every point-group branch; branches
+    outside the simulated process window are discarded (1–3 remain per image).
+  - Every rule picks among these same branches. Stacking is assumed R-type here, since
+    R vs H is covered in section 1. SHG at 10³ photons per setting.
 
-| Twist | Moiré only | + intensity, overlap | + complex amp., overlap, Δφ = 0 | + complex amp., overlap, Δφ = π/4 | + intensity, separate monolayers |
-|---|---|---|---|---|---|
-| 0–1° (n = 240) | 0.98 | 0.70 | 0.67 | 1.00 | 1.00 |
-| 1–2° (n = 246) | 0.17 | 0.56 | 0.64 | 1.00 | 1.00 |
-| 2–3° (n = 114) | 0.16 | 0.75 | 0.70 | 1.00 | 1.00 |
+| Rule | 0–1° (n = 222) | 1–3° (n = 378) |
+|---|---|---|
+| Moiré, window prior (Stage 4) | 0.98 | 0.36 |
+| Moiré, flat prior (expected) | 0.63 | 0.57 |
+| SHG only: intensity, overlap | 0.67 | 0.58 |
+| SHG only: complex amp., overlap, Δφ = 0 | 0.69 | 0.65 |
+| SHG only: complex amp., overlap, Δφ = π/4 | 1.00 | 1.00 |
+| SHG only: intensity, separate monolayers | 1.00 | 1.00 |
+| Bayes (window prior × SHG), weak SHG (overlap, Δφ = 0) | 0.98 | 0.38–0.40 |
+| Bayes (window prior × SHG), informative SHG | 1.00 | 1.00 |
 
-(10³ photons per setting; full photon sweep in `results/shg_fusion.json`.)
+Reading:
+- With an **informative** SHG measurement, the right branch is chosen every time, whatever the prior.
+- With a **weak** one, combining it with the prior keeps the in-window accuracy (98%) but
+  cannot rescue a prior that is wrong for the population (twists beyond the window).
+- The prior should therefore match how the stacks were actually made: Stage 4's window
+  assumes near-aligned growth.
 
-Inside the window, the prior already works and an uninformative SHG measurement makes
-things *worse*: overlap-only SHG with no material phase difference cannot see the twist
-sign. The fused rule should therefore combine the prior and the SHG likelihood rather than
-replace one with the other (next step).
+The first fusion experiment (`scripts/shg_fusion.py`, `results/shg_fusion.json`) is
+superseded. Its moiré-only baseline chose among all branches (see the correction above).
 
 ### 3. Near-2H bilayers: where the quadrupole channel takes over
 For a homobilayer rotated δ away from perfect anti-alignment, the dipole amplitude is
@@ -173,11 +189,12 @@ modeled.
 ## Reproduce
 ```bash
 python scripts/shg_identifiability.py      # ~5 min: checks + identifiability sweep
-python scripts/shg_fusion.py               # ~1 min with FUSION_DEVICES=600
+python scripts/shg_fusion.py               # superseded first fusion run (unfair baseline)
 python scripts/shg_figures.py
+python scripts/shg_bayes.py                # fair comparison incl. Bayes, ~20 s
 ```
-Outputs: `results/shg_identifiability.json`, `results/shg_fusion.json`,
-`figures/shg_{patterns,identifiability,fusion}.png`. A first fusion run used a strain
+Outputs: `results/shg_identifiability.json`, `results/shg_bayes.json`,
+`figures/shg_{patterns,identifiability,bayes}.png` (and the superseded `shg_fusion.*`). A first fusion run used a strain
 plausibility cutoff (1.2%) narrower than the simulated process window and capped accuracy
 near 93%. It is kept as `results/shg_fusion_v1_cutoff_bug.json`.
 

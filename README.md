@@ -150,8 +150,10 @@ branch candidates. **Theoretical analysis with synthetic data; no experimental d
 
 ![SHG identifiability](figures/shg_identifiability.png)
 
-- Outside the near-aligned window, moiré-only branch choice: ~16% correct; with simulated SHG
-  from exposed monolayers, or complex-amplitude SHG when the materials' phases differ: 97–100%.
+- Outside the near-aligned window (1–3° twist), moiré-only branch choice is 36% (window prior) /
+  57% (flat prior) correct; with simulated SHG from exposed monolayers, or complex-amplitude SHG
+  when the materials' phases differ, 100% (`scripts/shg_bayes.py`, all rules on the same
+  candidates). An earlier "16%" baseline was unfair and is kept as superseded.
 - No overlap measurement can fix a homobilayer's twist sign without an interlayer phase;
   SHG-CD ∝ −8 sin β sin 3Δ.
 - Write-up with assumptions and limits: [docs/shg_orientation.md](docs/shg_orientation.md).

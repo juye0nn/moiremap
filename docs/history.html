@@ -379,11 +379,12 @@ analysis with synthetic data</strong>, labeled as such.</p>
   separate monolayers, or by complex amplitude when the materials' SHG phases differ;
   otherwise it takes 10⁴–10⁵.</li>
 <li><strong>Fusion:</strong> outside the near-aligned window (1–3° twist), moiré-only branch choice is
-  right ~16% of the time; with SHG it's 97–100%.</li>
+  right 36% (window prior) or 57% (flat prior) of the time; with informative SHG it's 100%.
+  <em>(First reported as "16% → 97–100%"; see 6c below.)</em></li>
 <li><strong>Near-2H:</strong> the quadrupole channel dominates within ~0.19° (TMD) / ~0.06° (hBN) of
   anti-alignment (an estimate from the paper's reported ratios).</li>
 </ul>
-<p><img loading="lazy" alt="Stage 6 fusion" src="figures/shg_fusion.png" /></p>
+<p><img loading="lazy" alt="Stage 6 fusion (superseded, see 6c)" src="figures/shg_fusion.png" /></p>
 <p><strong>What went wrong.</strong> The first fusion run capped at ~93% accuracy. The strain-plausibility
 cutoff (1.2%) was narrower than the simulated process window, so ~9% of true states were
 filtered out. Fixed to the window's actual bound; the buggy result is kept as
@@ -392,9 +393,26 @@ filtered out. Fixed to the window's actual bound; the buggy result is kept as
 with free parameters (material phase difference, interlayer phase). Inside the window,
 uninformative SHG is worse than the prior, so the two should be combined, not swapped.
 Twisted bilayer graphene keeps C₂z, so this applies to TMD/hBN stacks rather than to Stage 3.</p>
+<h3>6c. Correcting an unfair comparison, and combining prior + SHG</h3>
+<p>A follow-up that combined the process prior and the SHG likelihood (Bayes) exposed a
+problem in the first fusion experiment. The SHG rule chose among strain-plausible
+branches only, but the moiré-only baseline chose among <em>all</em> branches. The baseline was
+handicapped: at 2–3° it scored 16% instead of 67%. With both rules given the same
+candidates, the numbers are:</p>
+<ul>
+<li>Outside the window (1–3°): moiré only 36% (window prior) / 57% (flat prior); informative
+  SHG 100%; weak SHG (overlap, no material phase difference) 58–65%.</li>
+<li>Combining prior and SHG keeps 98–100% inside the window for every modality, so SHG
+  never hurts there. It cannot rescue a prior that is wrong for the population when the
+  SHG is weak (38–40% outside the window).</li>
+</ul>
+<p><img loading="lazy" alt="Stage 6c" src="figures/shg_bayes.png" /></p>
+<p>The original fusion result and figure are kept (<code>results/shg_fusion.json</code>,
+<code>figures/shg_fusion.png</code>) and marked superseded.</p>
 <p><strong>On camera:</strong> the polar-plot figure. Two orientations look identical in ordinary SHG,
 then the complex amplitude's sign tells them apart; and the moiré is identical while the
-SHG is 1,000× dimmer. Then the fusion bar chart: 16% → 100%.</p>
+SHG is 1,000× dimmer. Then the fusion result, and the correction: checking our own
+baseline and finding it was unfair is part of the story.</p>
 <p>Full write-up: <a href="docs/shg_orientation.md">docs/shg_orientation.md</a>.</p>
 <hr />
 <h2>What hasn't changed (the through-line)</h2>
@@ -476,7 +494,11 @@ SHG is 1,000× dimmer. Then the fusion bar chart: 16% → 100%.</p>
 <td><code>figures/shg_identifiability.png</code></td>
 </tr>
 <tr>
-<td>Moiré + SHG fusion (16% → 100%)</td>
+<td>Moiré + SHG, fair comparison and Bayes (36–57% → 100%)</td>
+<td><code>figures/shg_bayes.png</code></td>
+</tr>
+<tr>
+<td>First fusion run (superseded, unfair baseline)</td>
 <td><code>figures/shg_fusion.png</code></td>
 </tr>
 </tbody>

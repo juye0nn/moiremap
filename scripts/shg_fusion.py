@@ -1,6 +1,10 @@
 """
 Stage 6b: fuse moire imaging with SHG to pick the right point-group branch.
 
+SUPERSEDED by scripts/shg_bayes.py: here the moire-only baseline chooses among all
+branches while the SHG rule chooses among strain-plausible ones, which handicaps the
+baseline. Kept for the record (results/shg_fusion.json).
+
 THEORETICAL / SYNTHETIC. MoS2/WSe2 heterobilayers (literature lattice constants) are
 simulated with twists up to 3 deg, beyond the near-aligned window where Stage 4 needed a
 process-window prior. For each noisy moire image, GPA's global peaks are mapped to every
