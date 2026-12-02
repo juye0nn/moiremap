@@ -1,0 +1,21 @@
+data: 2500 train / 200 val in 22s
+/home/claude/moiremap/scripts/train_unet.py:59: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  hist.append({"epoch": ep + 1, "loss": float(loss), "val_mae": mae.round(5).tolist()})
+epoch  1 [76s] loss 0.5730  val MAE: twist 0.0915 deg, exx 0.1237%, eyy 0.1213%, exy 0.0763%
+epoch  2 [76s] loss 0.2745  val MAE: twist 0.0465 deg, exx 0.1247%, eyy 0.1191%, exy 0.0573%
+epoch  3 [77s] loss 0.2035  val MAE: twist 0.0259 deg, exx 0.1131%, eyy 0.1140%, exy 0.0289%
+epoch  4 [76s] loss 0.0806  val MAE: twist 0.0340 deg, exx 0.0653%, eyy 0.0843%, exy 0.0296%
+epoch  5 [80s] loss -1.0919  val MAE: twist 0.0259 deg, exx 0.0447%, eyy 0.0741%, exy 0.0276%
+epoch  6 [78s] loss -0.8169  val MAE: twist 0.0193 deg, exx 0.0400%, eyy 0.0635%, exy 0.0285%
+epoch  7 [78s] loss -1.3069  val MAE: twist 0.0175 deg, exx 0.0362%, eyy 0.0665%, exy 0.0236%
+epoch  8 [77s] loss -1.2752  val MAE: twist 0.0136 deg, exx 0.0291%, eyy 0.0610%, exy 0.0189%
+epoch  9 [78s] loss -1.4511  val MAE: twist 0.0132 deg, exx 0.0240%, eyy 0.0532%, exy 0.0177%
+epoch 10 [77s] loss -1.6026  val MAE: twist 0.0122 deg, exx 0.0222%, eyy 0.0501%, exy 0.0159%
+epoch 11 [77s] loss -1.6122  val MAE: twist 0.0135 deg, exx 0.0214%, eyy 0.0494%, exy 0.0160%
+epoch 12 [75s] loss -1.5843  val MAE: twist 0.0106 deg, exx 0.0206%, eyy 0.0485%, exy 0.0155%
+epoch 13 [78s] loss -1.6936  val MAE: twist 0.0113 deg, exx 0.0192%, eyy 0.0479%, exy 0.0148%
+epoch 14 [76s] loss -1.6546  val MAE: twist 0.0098 deg, exx 0.0180%, eyy 0.0477%, exy 0.0139%
+epoch 15 [76s] loss -1.7161  val MAE: twist 0.0097 deg, exx 0.0178%, eyy 0.0477%, exy 0.0137%
+epoch 16 [76s] loss -1.8250  val MAE: twist 0.0096 deg, exx 0.0177%, eyy 0.0475%, exy 0.0137%
+done
