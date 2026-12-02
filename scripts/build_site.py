@@ -109,6 +109,48 @@ if __name__ == "__main__":
     for f in FIGS:
         shutil.copy(os.path.join("figures", f), os.path.join("docs/figures", f))
     open("docs/index.html", "w").write(html)
+
+    # ---- history page, rendered from HISTORY.md (single source of truth) ----
+    import re, markdown
+    tpl = open("site/template.html").read()
+    style = re.search(r"<style>.*?</style>", tpl, re.S).group(0)
+    fonts = re.findall(r'<link[^>]+>', tpl)
+    body = markdown.markdown(open("HISTORY.md").read(), extensions=["tables"])
+    body = body.replace("<img ", '<img loading="lazy" ')
+    os.makedirs("docs/figures/history", exist_ok=True)
+    for f in os.listdir("figures/history"):
+        shutil.copy(os.path.join("figures/history", f), os.path.join("docs/figures/history", f))
+    page = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moiremap: how the project evolved</title>
+{chr(10).join(fonts)}
+{style}
+<style>
+  .history {{ padding: 3.5rem 0 1rem; }}
+  .history h1 {{ font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; margin: 0 0 1rem; }}
+  .history h2 {{ margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }}
+  .history h3 {{ margin-top: 2rem; }}
+  .history img {{ width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: #fff; margin: 0.5rem 0 1rem; }}
+  .history hr {{ display: none; }}
+  .history table {{ display: block; overflow-x: auto; }}
+  .history td, .history th {{ text-align: left; vertical-align: top; }}
+  .history p strong:first-child {{ color: var(--ink); }}
+  .back {{ font-family: var(--sans); font-size: 0.95rem; font-weight: 600; }}
+</style>
+</head>
+<body>
+<main class="history"><div class="col">
+<p class="back"><a href="index.html">Back to the project page</a></p>
+{body}
+</div></main>
+<footer><div class="col">Built by <a href="https://github.com/juye0nn">juye0nn</a>. This page is generated from HISTORY.md in the repository.</div></footer>
+</body>
+</html>"""
+    open("docs/history.html", "w").write(page)
+    print("built docs/history.html")
     open("docs/.nojekyll", "w").close()
     print("built docs/index.html")
     print(acc); print(cov); print(het)

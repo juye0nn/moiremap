@@ -11,6 +11,7 @@ TEM at the moiré scale) and returns **pixel-wise maps of local twist angle and 
 heterostrain components, each with a calibrated 90% interval**.
 
 Project page: `docs/index.html` (enable GitHub Pages from `/docs` to publish it).
+**How the project evolved, stage by stage (including superseded results and failures): [HISTORY.md](HISTORY.md).**
 
 ## Key results
 

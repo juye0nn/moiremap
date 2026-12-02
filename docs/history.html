@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moiremap: how the project evolved</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page: #EEF1F4;
+    --paper: #F8FAFB;
+    --ink: #1C2635;
+    --ink-2: #4A5668;
+    --rule: #C9D1DB;
+    --blue: #2D5DA1;
+    --red: #B2343C;
+    --serif: "Source Serif 4", Georgia, serif;
+    --sans: "Public Sans", system-ui, sans-serif;
+    --measure: 68ch;
+    --wide: 1080px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--page); color: var(--ink);
+    font-family: var(--serif); font-size: 1.125rem; line-height: 1.62;
+    font-optical-sizing: auto;
+  }
+  a { color: var(--blue); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+
+  .col { max-width: var(--measure); margin: 0 auto; padding: 0 1.5rem; }
+  .wide { max-width: var(--wide); margin: 0 auto; padding: 0 1.5rem; }
+
+  /* hero */
+  header.hero { padding: 4.5rem 0 2rem; }
+  .hero h1 {
+    font-size: clamp(2.3rem, 5.2vw, 3.6rem); line-height: 1.06; font-weight: 700;
+    letter-spacing: -0.015em; margin: 0 0 1.25rem; max-width: 17ch;
+  }
+  .hero .lede { font-size: 1.3rem; line-height: 1.5; color: var(--ink-2); margin: 0 0 1.5rem; max-width: 56ch; }
+  .links { font-family: var(--sans); font-size: 0.95rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .links a { font-weight: 600; }
+
+  .lab {
+    margin: 2.5rem auto 0; background: var(--paper); border: 1px solid var(--rule);
+    border-radius: 6px; overflow: hidden;
+  }
+  .lab canvas { display: block; width: 100%; height: 340px; }
+  .lab .controls {
+    font-family: var(--sans); font-size: 0.92rem; display: grid;
+    grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center;
+    padding: 0.9rem 1.1rem; border-top: 1px solid var(--rule); color: var(--ink-2);
+  }
+  .lab input[type=range] { width: 100%; accent-color: var(--blue); }
+  .lab output { font-variant-numeric: tabular-nums; color: var(--ink); min-width: 15ch; text-align: right; }
+  .lab-note { font-family: var(--sans); font-size: 0.85rem; color: var(--ink-2); margin: 0.6rem 0 0; }
+
+  main section { padding: 3.25rem 0 0; }
+  h2 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 1rem; font-weight: 600; letter-spacing: -0.01em; }
+  h3 { font-size: 1.2rem; margin: 2rem 0 0.5rem; font-weight: 600; }
+  p { margin: 0 0 1rem; }
+
+  figure { margin: 2rem auto 0; }
+  figure img { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--rule); border-radius: 4px; }
+  figcaption { font-family: var(--sans); font-size: 0.9rem; line-height: 1.5; color: var(--ink-2); margin-top: 0.7rem; max-width: 80ch; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+  table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.95rem; font-variant-numeric: tabular-nums; margin: 1.5rem 0 0.5rem; }
+  th, td { text-align: right; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--rule); }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font-weight: 600; color: var(--ink-2); border-bottom: 1.5px solid var(--ink); }
+  td.best { color: var(--blue); font-weight: 600; }
+  .note { font-family: var(--sans); font-size: 0.88rem; color: var(--ink-2); }
+
+  ol.steps { padding-left: 1.4rem; }
+  ol.steps li { margin-bottom: 0.8rem; padding-left: 0.3rem; }
+  ol.steps li::marker { font-family: var(--sans); font-weight: 600; color: var(--blue); }
+
+  pre {
+    font-size: 0.88rem; line-height: 1.5; background: var(--ink); color: #E6ECF3;
+    padding: 1rem 1.2rem; border-radius: 6px; overflow-x: auto;
+  }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  p code, li code { font-size: 0.9em; background: #E1E6EC; padding: 0.08em 0.3em; border-radius: 3px; }
+
+  footer { margin-top: 4.5rem; padding: 2rem 0 3rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.9rem; color: var(--ink-2); }
+
+  @media (max-width: 760px) {
+    body { font-size: 1.05rem; }
+    .pair { grid-template-columns: 1fr; }
+    .lab canvas { height: 260px; }
+    .lab .controls { grid-template-columns: 1fr; gap: 0.4rem; }
+    .lab output { text-align: left; }
+    table { font-size: 0.85rem; }
+    th, td { padding: 0.45rem 0.35rem; }
+  }
+</style>
+<style>
+  .history { padding: 3.5rem 0 1rem; }
+  .history h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; margin: 0 0 1rem; }
+  .history h2 { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+  .history h3 { margin-top: 2rem; }
+  .history img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: #fff; margin: 0.5rem 0 1rem; }
+  .history hr { display: none; }
+  .history table { display: block; overflow-x: auto; }
+  .history td, .history th { text-align: left; vertical-align: top; }
+  .history p strong:first-child { color: var(--ink); }
+  .back { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="history"><div class="col">
+<p class="back"><a href="index.html">Back to the project page</a></p>
+<h1>How this project evolved</h1>
+<p>A running log, in order. Earlier results are kept here even after they were
+superseded, with the reason they changed. New work is <strong>appended as a new stage</strong>;
+nothing below is rewritten except to fix factual errors.</p>
+<p>Each stage has the same parts: the question, what was built, the numbers at the time,
+what went wrong or turned out to be limited, and what changed next. <strong>On camera</strong> notes
+are for the video journal: the one-line story and what to show.</p>
+<hr />
+<h2>Stage 0: Picking a direction (Dec 1, evening)</h2>
+<p><strong>Question.</strong> What self-directed project would catch the attention of a 2D-materials lab,
+specifically Yuan Cao's group at Berkeley (twisted/moiré materials, on-chip twist
+micromachines, moiré photonics, second-harmonic generation)?</p>
+<p><strong>Decision.</strong> Twist angle is the lab's control knob, so build something where twist is
+the knob too: a desktop rig with two printed lattices and a motor, plus simulation.
+Then add ML and RL so the project isn't only a demo.</p>
+<p><strong>On camera:</strong> "Their lab twists atoms with a micromachine. I'm going to build the
+macroscopic version on my desk." Show the lab's publication list and a moiré made by
+overlapping two printed sheets by hand.</p>
+<hr />
+<h2>Stage 1: twistlab, a self-driving desktop twistronics rig (Dec 1)</h2>
+<p>Repo: <a href="https://github.com/juye0nn/twistlab">twistlab</a>.</p>
+<p><strong>Built.</strong></p>
+<ul>
+<li>A continuum (Bistritzer–MacDonald) band-structure model of twisted bilayer graphene.</li>
+<li>Bayesian optimization to find the magic angle.</li>
+<li>
+<p>A Gymnasium environment of the rig (twist + slide motors, unknown pivot, backlash,
+  gear error), with RL (PPO) compared against a PID controller.</p>
+</li>
+<li>
+<p>A CNN that reads moiré period and fringe phase from camera frames.</p>
+</li>
+<li>Arduino firmware and a real-hardware wrapper.</li>
+</ul>
+<p><strong>Numbers and what went wrong along the way.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>First attempt</th>
+<th>Problem</th>
+<th>Fix</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Band model</td>
+<td>flattest bands at ~1.2°</td>
+<td>Fermi-velocity choice (v_F ≈ 0.8×10⁶ m/s)</td>
+<td>v_F ≈ 0.9×10⁶ m/s, w0/w1 = 0.8</td>
+<td>magic angle <strong>1.08°</strong> (experiment ~1.1°)</td>
+</tr>
+<tr>
+<td>Bayesian optimization</td>
+<td></td>
+<td></td>
+<td></td>
+<td>&lt; 1 meV in ~6–8 calculations; a 20-point grid never gets below 3.3 meV</td>
+</tr>
+<tr>
+<td>RL training</td>
+<td>SAC, ~120 steps/s</td>
+<td>far too slow on a 2-core CPU</td>
+<td>PPO, ~4,000 steps/s</td>
+<td>1M steps in ~4 min</td>
+</tr>
+<tr>
+<td>RL vs PID</td>
+<td></td>
+<td></td>
+<td></td>
+<td>PPO 95% success, PID 98%, both median 15 steps; random 5%</td>
+</tr>
+<tr>
+<td>Camera CNN</td>
+<td>21% period error, 0.84 rad phase error</td>
+<td>a conv+pool net can't see <em>absolute</em> fringe position</td>
+<td>CoordConv + target standardization</td>
+<td><strong>1.75%</strong> period, <strong>0.032 rad</strong> phase</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Honest read at the time.</strong> RL matched a tuned PID but didn't beat it. The defensible
+claim is that it learned the job without being given the physics.</p>
+<p><strong>What changed next.</strong> It was a strong demo but not a research question. The next step
+was to aim at a real problem that materials labs have.</p>
+<p><strong>On camera:</strong> the agent-rollout GIF (pattern locks onto the target) and the magic-angle
+sweep GIF. The CNN fix makes a good "aha" moment: the network was blind to <em>where</em> the
+fringes were.</p>
+<hr />
+<h2>Stage 2: Sharpening the question (Dec 1, ~21:30)</h2>
+<p><strong>Question.</strong> Real twisted devices are never uniform. The twist wanders and the layers
+are strained unequally. Can ML map that disorder from one image, <strong>with error bars you
+can trust</strong>, and do better than the standard microscopy method?</p>
+<p><strong>Plan.</strong> (1) Heterostrain physics, (2) ML characterization with calibrated
+uncertainty, (3) self-driving measurement, (4) other materials. Goals 1–2 were done
+overnight in a new repo, moiremap.</p>
+<p><strong>On camera:</strong> explain twist-angle disorder with the moiré slider on the project page.</p>
+<hr />
+<h2>Stage 3: moiremap v1, mapping disorder in twisted graphene (Dec 1–2, overnight)</h2>
+<h3>3.0 Physics and simulator</h3>
+<ul>
+<li>
+<p><strong>Heterostrain band model:</strong> at the magic angle, <strong>0.1% heterostrain widens the flat
+  bands ~5× (1.5 → 8.1 meV); 0.5% widens them ~26×.</strong></p>
+</li>
+<li>
+<p><strong>Simulator bug:</strong> the first disorder fields were ~100× too weak. The rotation term
+  used gradients where it needed the Laplacian of the stream function. Fixed by
+  normalizing local twist directly.</p>
+</li>
+<li>
+<p><strong>Baseline:</strong> geometric phase analysis (GPA), tuned per noise level. Very accurate in
+  the interior (0.004° on clean images) but with edge artifacts, so all errors are
+  measured on the interior.</p>
+</li>
+</ul>
+<h3>3a. First neural network (plain U-Net)</h3>
+<p><img loading="lazy" alt="Stage 3a" src="figures/history/stage3a_unet_vs_gpa.png" /></p>
+<ul>
+<li>
+<p>Better than GPA on twist and shear at high noise, e.g. at noise 1.0, twist
+  0.0080° vs 0.0129°.</p>
+</li>
+<li>
+<p><strong>Failure:</strong> e_yy error stuck at ~0.04% at every noise level, worse than GPA. Its
+  errors were anti-correlated with the truth (r = −0.55), so it was guessing the mean.</p>
+</li>
+<li>
+<p><strong>Why:</strong> in the moiré geometry, e_yy shows up mostly as a tiny <em>rotation of the whole
+  moiré lattice</em>. CNNs measure local spacing well but absolute orientation poorly; GPA
+  reads it directly from Fourier peak positions.</p>
+</li>
+</ul>
+<h3>3b. Are the error bars honest?</h3>
+<p><img loading="lazy" alt="Stage 3b" src="figures/history/stage3b_coverage_unet.png" /></p>
+<ul>
+<li>
+<p>The network's own uncertainty, taken at face value: coverage drifted from ~96% on clean
+  images to ~82% on noisy ones.</p>
+</li>
+<li>
+<p>One conformal calibration fixed the <em>average</em> but not the trend (~95% → 77%).</p>
+</li>
+<li>Calibrating <strong>per noise level</strong>, using a noise score computed from the image itself
+  (Mondrian conformal), flattened it: first to 86–91% with 300 calibration images, then
+  to <strong>88–90%</strong> with 1,000.</li>
+</ul>
+<h3>3c. Combining physics and learning</h3>
+<p><img loading="lazy" alt="Stage 3c" src="figures/history/stage3c_hybrid_versions.png" /></p>
+<ul>
+<li>
+<p><strong>Hybrid v1</strong> (GPA maps as extra inputs): recovered e_yy but <em>lost</em> the U-Net's twist
+  accuracy (0.0074° vs 0.0043° on clean images). It was re-learning GPA from scratch.
+  Kept as an ablation: <code>results/ablation_concat_hybrid.json</code>.</p>
+</li>
+<li>
+<p><strong>Hybrid v2</strong> (predict a <em>correction</em> to GPA): best or tied on twist and e_yy at every
+  noise level. At noise 1.0, error vs tuned GPA: <strong>−34% twist, −39% shear, −10–11% normal
+  strains.</strong></p>
+</li>
+</ul>
+<p><strong>On camera:</strong> the e_yy failure is the best story in the project. The network can't
+"see" one strain component, the physics explains why, and the fix is to let
+physics do the first pass. Show stage3c side by side with the headline map
+(true / GPA / hybrid).</p>
+<hr />
+<h2>Stage 4: Real materials and process strain (Dec 2, ~00:00)</h2>
+<p><strong>Question.</strong> Make it relevant to semiconductor processing (CVD, MOCVD, ALD): use
+real lattice constants and recover <strong>process strain</strong>, meaning what growth, transfer or
+ALD capping did beyond a stack's natural mismatch.</p>
+<p><strong>Data.</strong> Published lattice constants for graphene, hBN, MoS₂, WS₂, MoSe₂ and WSe₂, plus
+lattice constants <strong>measured in MOCVD-grown WS₂/WSe₂</strong> (3.1% mismatch vs 4.5% relaxed).
+Sources are listed in <code>moiremap/materials.py</code>.</p>
+<p><strong>What went wrong, in order.</strong></p>
+<p><strong>1. Rounded constants gave the wrong physics.</strong> With 2.47/2.50 Å, aligned graphene/hBN
+gave a 20.6 nm moiré instead of the measured ~14 nm. With precise values (2.462/2.504 Å)
+it gives <strong>14.7 nm</strong>. This is now an automatic check in the code.</p>
+<p><strong>2. GPA failed on mismatched pairs</strong> (twist errors of 0.4–1°). The causes were real
+physics, uncovered one at a time. Each bar group below is one material pair; each color
+is one version of the fix.</p>
+<p><img loading="lazy" alt="Stage 4" src="figures/history/stage4_gpa_fixes.png" /></p>
+<ul>
+<li><strong>v2:</strong> twist rotates a mismatch moiré by a <em>magnified</em> angle. Past ~30°, the hexagonal
+  pattern's 60° symmetry makes a mirrored solution identical. Fix: study near-aligned stacks.</li>
+<li><strong>v3:</strong> that limit must use the <em>actual</em> mismatch after process strain, not the nominal one.</li>
+<li><strong>v4:</strong> even then, moiré-scale data fix the deformation only <strong>up to the lattice's
+  symmetry group</strong>. Example: (+0.67°, +0.61%) and (−1.72°, −0.45%) give the same MoS₂/WSe₂
+  image, so no method can separate them from the image alone. Fix: choose the branch most
+  consistent with the expected process window. <strong>Zero failures</strong> after that.</li>
+</ul>
+<p><strong>3. Bonus physics.</strong> In a heterobilayer the known mismatch makes the <strong>twist sign
+measurable</strong>, which a homobilayer can't reveal.</p>
+<p><strong>Results.</strong></p>
+<ul>
+<li>The moiré is a <strong>strain amplifier</strong>: 0.1% strain changes the period by 2–6% (20–55×).</li>
+<li>
+<p>MOCVD case: the measured state stretches the WS₂/WSe₂ moiré from 8.0 to 10.4 nm.
+  From one noisy image, the model recovers <strong>−0.883% ± 0.042%</strong> against −0.884%.</p>
+</li>
+<li>
+<p>Across six pairs: process-strain error 0.022–0.032%, twist error 0.012–0.017° at noise 1.0.</p>
+</li>
+</ul>
+<p><strong>Honest read.</strong> Here GPA with the right prior is already strong. The learned
+correction adds only ~10%; its main value is calibrated error bars (83–95% per pair).</p>
+<p><strong>On camera:</strong> "A 0.9% change in the crystal becomes a 30% change in the pattern." Show
+the MOCVD figure (relaxed vs MOCVD images). The ambiguity story also works well:
+two different physical states that produce the identical picture.</p>
+<hr />
+<h2>Stage 5: A whole materials database (Dec 2, ~00:45)</h2>
+<p><strong>Change.</strong> Hugging Face access was enabled, so the hand-picked list was replaced by
+the <strong>JARVIS-DFT 2D</strong> database (929 monolayers, 331 unique hexagonal ones).</p>
+<p><strong>What went wrong.</strong> WS₂ and WSe₂ looked "missing" until it turned out the database
+writes formulas alphabetically ("S2W"). Fixed with conventional names.</p>
+<p><strong>Results.</strong></p>
+<ul>
+<li>
+<p>54,615 possible stacks → <strong>9,109 imageable</strong>, 1,743 semiconductor/semiconductor,
+  48 semiconducting TMD/TMD. Amplification ranges from 6× to 96×.</p>
+</li>
+<li>
+<p><strong>DFT vs measured constants:</strong> differences of up to 1.3% per material. This shifts
+  mismatches by up to 0.6 points and flips the MoS₂/WS₂ sign. Lesson: databases are
+  for choosing stacks; metrology needs measured references.</p>
+</li>
+<li>
+<p><strong>Unseen materials</strong> (lattice constants outside the training range): accuracy
+  transfers (0.038% vs GPA 0.044%), but error-bar coverage falls to 69–90%.
+  <strong>Recalibrating on 120 simulated images</strong> of each new pair restores 87–92%, with no
+  real labels needed.</p>
+</li>
+</ul>
+<p><strong>On camera:</strong> the scatter of 9,109 stacks, and then the moment the model meets
+materials it has never seen. Accuracy holds; honesty about uncertainty needs a fix.</p>
+<hr />
+<h2>What hasn't changed (the through-line)</h2>
+<ol>
+<li>Always compare against the method labs actually use (GPA, PID), tuned to be as strong as possible.</li>
+<li>Report error bars, and check that they're true.</li>
+<li>When something fails, find the physics reason before patching it.</li>
+<li>Say plainly when the learned part isn't the hero.</li>
+</ol>
+<h2>Open next steps</h2>
+<ul>
+<li>Real microscope images (published STM / 4D-STEM data), the biggest remaining gap.</li>
+<li>Use uncertainty maps to decide where to scan next.</li>
+<li>Model thermal-expansion mismatch from growth temperature explicitly.</li>
+</ul>
+<h2>Visual assets for the vlog</h2>
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent locking onto a moiré (GIF)</td>
+<td>twistlab <code>figures/agent_rollout.gif</code></td>
+</tr>
+<tr>
+<td>Bands flattening at the magic angle (GIF)</td>
+<td>twistlab <code>figures/magic_sweep.gif</code></td>
+</tr>
+<tr>
+<td>Live moiré slider</td>
+<td>project page (top)</td>
+</tr>
+<tr>
+<td>Bayesian optimization vs grid</td>
+<td>twistlab <code>figures/magic_angle_bo_1d.png</code></td>
+</tr>
+<tr>
+<td>Strain kills the magic angle</td>
+<td><code>figures/strain_phase_diagram.png</code></td>
+</tr>
+<tr>
+<td>True vs GPA vs hybrid map</td>
+<td><code>figures/headline.png</code></td>
+</tr>
+<tr>
+<td>The e_yy failure and the fix</td>
+<td><code>figures/history/stage3a_unet_vs_gpa.png</code>, <code>stage3c_hybrid_versions.png</code></td>
+</tr>
+<tr>
+<td>Honest error bars</td>
+<td><code>figures/history/stage3b_coverage_unet.png</code>, <code>figures/coverage.png</code></td>
+</tr>
+<tr>
+<td>GPA fixes on real materials</td>
+<td><code>figures/history/stage4_gpa_fixes.png</code></td>
+</tr>
+<tr>
+<td>MOCVD case</td>
+<td><code>figures/mocvd_case.png</code></td>
+</tr>
+<tr>
+<td>9,109 stacks</td>
+<td><code>figures/jarvis_screening.png</code></td>
+</tr>
+<tr>
+<td>Unseen materials</td>
+<td><code>figures/zero_shot.png</code></td>
+</tr>
+</tbody>
+</table>
+</div></main>
+<footer><div class="col">Built by <a href="https://github.com/juye0nn">juye0nn</a>. This page is generated from HISTORY.md in the repository.</div></footer>
+</body>
+</html>
