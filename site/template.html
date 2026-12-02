@@ -110,6 +110,7 @@
     <div class="links">
       <a href="https://github.com/juye0nn/moiremap">Code on GitHub</a>
       <a href="#results">Results</a>
+      <a href="#materials">Real materials</a>
       <a href="#reproduce">Reproduce it</a>
     </div>
   </div>
@@ -173,6 +174,36 @@
     </div>
   </section>
 
+
+  <section id="materials">
+    <div class="col">
+      <h2>Real materials: measuring process strain</h2>
+      <p>The same idea carries over to the 2D semiconductors grown in fabs and research lines by CVD, MOCVD and ALD. Using published lattice constants for graphene, hBN, MoS<sub>2</sub>, WS<sub>2</sub>, MoSe<sub>2</sub> and WSe<sub>2</sub>, a stacked pair forms a moiré even without twist, from its lattice mismatch alone. As a check, the aligned graphene/hBN moiré comes out at {{GHBN_L}} nm, against the ~14 nm measured in experiments.</p>
+      <p>The moiré works as a strain amplifier. A 0.1% strain in one layer, the kind left by growth or by ALD dielectric capping, changes the moiré period by {{AMP_LO}}–{{AMP_HI}}% for the mismatch-dominated pairs, {{AMPX_LO}}–{{AMPX_HI}}× more than the lattice itself changes.</p>
+    </div>
+    <figure class="wide">
+      <a href="figures/hetero_screening.png"><img src="figures/hetero_screening.png" alt="Moiré period versus twist for six real heterobilayers, and moiré period change per 0.1% strain" loading="lazy"></a>
+      <figcaption>Left: moiré period against twist for the studied pairs, from published lattice constants. Right: change in moiré period for 0.1% strain in one layer.</figcaption>
+    </figure>
+    <div class="col">
+      <h3>A case from MOCVD growth</h3>
+      <p>Sub-picometre electron-microscopy strain mapping of MOCVD-grown WS<sub>2</sub>/WSe<sub>2</sub> heterojunctions measured lattice constants of 3.182 Å and 3.282 Å, a 3.1% mismatch instead of the relaxed value. Applied to a stacked bilayer, that growth-induced state stretches the moiré period from {{L_REL}} nm to {{L_MOCVD}} nm, a {{L_CHANGE}}% change. From one simulated image at noise 0.75, the model recovers the isotropic process strain as {{EST}}% ± {{HW}}% (90% interval), against {{TRUE}}% implied by the measured lattice constants.</p>
+    </div>
+    <figure class="wide">
+      <a href="figures/mocvd_case.png"><img src="figures/mocvd_case.png" alt="Moiré images of WS2/WSe2 with relaxed and MOCVD-measured lattice constants, and the recovered process strain" loading="lazy"></a>
+      <figcaption>WS<sub>2</sub>/WSe<sub>2</sub> moiré with relaxed and with MOCVD-measured lattice constants, the recovered process-strain map, and the estimate with its calibrated interval. The measured values come from lateral heterojunctions and are used here as a plausible process state for a vertical stack.</figcaption>
+    </figure>
+    <div class="col">
+      <h3>Across six material pairs</h3>
+      <p>{{HETERO_SENTENCE}}</p>
+      <p>Two points of physics made this work. In a heterobilayer the known mismatch fixes the twist sign, which a twisted homobilayer cannot reveal. A moiré-scale image also determines the relative deformation only up to the lattice's symmetry, so different combinations of twist and strain can produce the same image. Both methods resolve this with the expected process window, and stacks are studied near alignment, where the moiré rotates by less than 25°.</p>
+    </div>
+    <figure class="wide">
+      <a href="figures/hetero_benchmark.png"><img src="figures/hetero_benchmark.png" alt="Twist and process-strain errors per material pair for GPA and the hybrid model, with interval coverage" loading="lazy"></a>
+      <figcaption>Errors at noise 1.0 for each pair, and coverage of the 90% intervals at three noise levels.</figcaption>
+    </figure>
+  </section>
+
   <section>
     <div class="col">
       <h2>How it works</h2>
@@ -189,7 +220,7 @@
   <section>
     <div class="col">
       <h2>Limits, stated plainly</h2>
-      <p>Everything here is simulated. The imaging model is a reasonable stand-in for STM or dark-field TEM at the moiré scale, but real data will have artifacts it does not include, such as tip changes, atomic reconstruction and drift. The coverage guarantee is marginal over images and pixels within each noise bin, not per pixel. Coverage was checked up to noise 1.25, just past the calibration range (shaded in the coverage plot); much noisier data would need recalibration. The twist sign cannot be determined from a moiré image alone, so twist is reported as positive.</p>
+      <p>Everything here is simulated. The imaging model is a reasonable stand-in for STM or dark-field TEM at the moiré scale, but real data will have artifacts it does not include, such as tip changes, atomic reconstruction and drift. The coverage guarantee is marginal over images and pixels within each noise bin, not per pixel. Coverage was checked up to noise 1.25, just past the calibration range (shaded in the coverage plot); much noisier data would need recalibration. In a homobilayer the twist sign cannot be determined from a moiré image alone, so twist is reported as positive. For heterobilayers, interval coverage was calibrated by noise level, not by material pair, so per-pair coverage ranges from {{COV_LO}}% to {{COV_HI}}%. Lattice constants are literature values, and near-matched pairs are sensitive to their last digit.</p>
       <p>The next step is real data: run the pipeline on published STM or 4D-STEM images of twisted bilayer graphene, and fine-tune with a small labeled set.</p>
     </div>
   </section>
@@ -204,6 +235,9 @@ python scripts/strain_phase_diagram.py
 python scripts/train_unet.py
 python scripts/train_unet.py --hybrid --residual --out results/hybrid_res.pt
 python scripts/evaluate.py
+python scripts/hetero_screening.py
+python scripts/train_unet.py --hetero --residual --out results/hetero_res.pt
+python scripts/evaluate_hetero.py
 python scripts/build_site.py</code></pre>
     </div>
   </section>
