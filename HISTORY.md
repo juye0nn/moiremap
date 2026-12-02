@@ -26,7 +26,7 @@ overlapping two printed sheets by hand.
 
 ---
 
-## Stage 1: twistlab, a self-driving desktop twistronics rig (Dec 1)
+## Stage 1: twistlab, a self-driving desktop twistronics rig 
 
 Repo: [twistlab](https://github.com/juye0nn/twistlab).
 
@@ -62,7 +62,7 @@ fringes were.
 
 ---
 
-## Stage 2: Sharpening the question (Dec 1, ~21:30)
+## Stage 2: Sharpening the question
 
 **Question.** Real twisted devices are never uniform. The twist wanders and the layers
 are strained unequally. Can ML map that disorder from one image, **with error bars you
@@ -76,7 +76,7 @@ overnight in a new repo, moiremap.
 
 ---
 
-## Stage 3: moiremap v1, mapping disorder in twisted graphene (Dec 1–2, overnight)
+## Stage 3: moiremap v1, mapping disorder in twisted graphene 
 
 ### 3.0 Physics and simulator
 
@@ -133,7 +133,7 @@ physics do the first pass. Show stage3c side by side with the headline map
 
 ---
 
-## Stage 4: Real materials and process strain (Dec 2, ~00:00)
+## Stage 4: Real materials and process strain
 
 **Question.** Make it relevant to semiconductor processing (CVD, MOCVD, ALD): use
 real lattice constants and recover **process strain**, meaning what growth, transfer or
@@ -183,7 +183,7 @@ two different physical states that produce the identical picture.
 
 ---
 
-## Stage 5: A whole materials database (Dec 2, ~00:45)
+## Stage 5: A whole materials database 
 
 **Change.** Hugging Face access was enabled, so the hand-picked list was replaced by
 the **JARVIS-DFT 2D** database (929 monolayers, 331 unique hexagonal ones).
