@@ -78,6 +78,65 @@ Physics that mattered:
 
 ![Per-pair benchmark](figures/hetero_benchmark.png)
 
+### Screening a whole database (JARVIS-DFT 2D)
+
+`scripts/jarvis_screening.py` downloads the JARVIS-DFT 2D release from Hugging Face
+(`colabfit/JARVIS_DFT_2D_3_12_2021`; cite Choudhary et al., https://doi.org/10.60732/8a437fac)
+and screens every pair of its 331 unique hexagonal monolayers. The raw file stays in `data/`
+(not committed); derived tables are in `results/`.
+
+- 54,615 possible stacks → **9,109 with an imageable aligned moiré** (5.5–35 nm),
+  1,743 semiconductor/semiconductor, 48 semiconducting TMD/TMD.
+- Strain amplification for semiconductor pairs ranges from 6× to 96×.
+
+![JARVIS screening](figures/jarvis_screening.png)
+
+Most strain-sensitive semiconducting TMD stacks with an imageable moiré:
+
+| TMD pair | Mismatch (%) | Aligned moiré (nm) | Amplification |
+|---|---|---|---|
+| ZrS2/PtSe2 | 1.12 | 33.4 | 82× |
+| HfS2/ZrS2 | 1.22 | 30.1 | 76× |
+| ZrTe2/PdTe2 | 1.35 | 29.5 | 69× |
+| HfS2/SnS2 | 1.62 | 22.9 | 58× |
+| ZrSe2/SnSe2 | 1.68 | 23.0 | 56× |
+| ZrTe2/PtTe2 | 1.68 | 23.7 | 56× |
+| SnSe2/ZrTe2 | 1.73 | 22.8 | 55× |
+| SnS2/HfSe2 | 1.75 | 21.6 | 54× |
+
+**DFT vs measured lattice constants.** Useful for choosing stacks, not for metrology:
+
+| Material | JARVIS (Å) | Literature (Å) | Diff (%) |
+|---|---|---|---|
+| MoS2 | 3.188 | 3.166 | +0.69 |
+| WS2 | 3.1912 | 3.153 | +1.21 |
+| MoSe2 | 3.3234 | 3.288 | +1.08 |
+| WSe2 | 3.3243 | 3.282 | +1.29 |
+| graphene | 2.4642 | 2.462 | +0.09 |
+| hBN | 2.5104 | 2.504 | +0.26 |
+
+- graphene/hBN mismatch: JARVIS 1.87% vs literature 1.71%
+- MoS2/WSe2 mismatch: JARVIS 4.28% vs literature 3.66%
+- WS2/WSe2 mismatch: JARVIS 4.17% vs literature 4.09%
+- MoS2/MoSe2 mismatch: JARVIS 4.25% vs literature 3.85%
+- WS2/MoSe2 mismatch: JARVIS 4.14% vs literature 4.28%
+- WS2/MoS2 mismatch: JARVIS -0.1% vs literature 0.41%
+
+DFT errors move mismatches by up to ~0.6 percentage points and flip the sign for MoS2/WS2.
+That is as large as the process strain being measured, so measured reference constants are needed.
+
+### Materials the model has never seen
+
+Run without retraining on six semiconductor pairs from JARVIS (lattice constants 3.56–3.80 Å,
+outside the 2.46–3.17 Å training range):
+
+- Accuracy transfers: process-strain error 0.038% (hybrid) vs 0.044% (GPA) at noise 1.0.
+- Calibration does not: coverage drops to 69–90%.
+- Recalibrating on 120 simulated images of each new pair (no real labels) restores
+  87–92%.
+
+![Zero-shot](figures/zero_shot.png)
+
 ## What's inside
 
 | Piece | What it does | File |
@@ -89,6 +148,7 @@ Physics that mattered:
 | Hybrid | GPA maps fed in as input; the network learns only a residual correction | `--hybrid --residual` |
 | Conformal calibration | Split conformal, plus Mondrian (noise-binned, label-free noise score) | `moiremap/conformal.py` |
 | Real materials | Lattice constants + process data with sources; screening; heterobilayer simulator, GPA with mismatch and process prior; hybrid | `moiremap/materials.py`, `moiremap/hetero.py`, `scripts/hetero_screening.py`, `scripts/evaluate_hetero.py` |
+| Database screening | JARVIS-DFT 2D (Hugging Face) → all hexagonal pairs; validation vs literature; zero-shot test | `scripts/jarvis_screening.py`, `scripts/zero_shot.py` |
 | Benchmark + site | All numbers and figures; site is generated from `results/benchmark.json` | `scripts/evaluate.py`, `scripts/build_site.py` |
 
 ## Reproduce
@@ -104,6 +164,8 @@ python scripts/evaluate.py                                               # bench
 python scripts/hetero_screening.py                                       # real-materials screening
 python scripts/train_unet.py --hetero --residual --out results/hetero_res.pt
 python scripts/evaluate_hetero.py                                        # per-pair benchmark + MOCVD case
+python scripts/jarvis_screening.py                                       # JARVIS-DFT 2D from Hugging Face
+python scripts/zero_shot.py                                              # unseen materials + recalibration
 python scripts/build_site.py                                             # docs/index.html
 ```
 
@@ -154,6 +216,7 @@ Trained weights are included in `results/`, so `evaluate.py` runs right away.
 - A. Uri et al., *Nature* 581, 47 (2020): mapping twist-angle disorder.
 - N. P. Kazmierczak et al., *Nature Materials* 20, 956 (2021): strain fields in TBG.
 - M. J. Hÿtch, E. Snoeck & R. Kilaas, *Ultramicroscopy* 74, 131 (1998): geometric phase analysis.
+- JARVIS-DFT 2D: K. Choudhary et al., npj Comput. Mater. 6, 173 (2020); ColabFit release https://doi.org/10.60732/8a437fac.
 - Lattice constants: arXiv:2205.01250 (MoS2, WS2, MoSe2, WSe2); arXiv:2501.16567 (graphene, hBN).
 - MOCVD WS2/WSe2 strain mapping: arXiv:1801.08053.
 - ALD high-k on MoS2 and strain: arXiv:2305.07933, arXiv:1211.4136. Wafer-scale MoS2 routes: Nanoscale Adv. 3, 2117 (2021).

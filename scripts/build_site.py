@@ -11,7 +11,7 @@ from moiremap.simulate import N_PIX, FOV_NM
 
 FIGS = ["strain_phase_diagram.png", "headline.png", "accuracy_vs_noise.png",
         "coverage.png", "disorder_recovery.png", "hetero_screening.png", "mocvd_case.png",
-        "hetero_benchmark.png"]
+        "hetero_benchmark.png", "jarvis_screening.png", "zero_shot.png"]
 METHODS = ["GPA", "U-Net", "Hybrid"]
 COLS = ["Twist (deg)", "e<sub>xx</sub> (%)", "e<sub>yy</sub> (%)", "e<sub>xy</sub> (%)"]
 
@@ -67,6 +67,15 @@ if __name__ == "__main__":
            f"error by {100*(1-np.mean(ph)/np.mean(pg)):.0f}% on average and ties on twist. Its main contribution "
            f"for heterobilayers is calibrated uncertainty, with interval coverage between {100*min(cov_all):.0f}% "
            f"and {100*max(cov_all):.0f}%.")
+    import pandas as pd
+    mono = pd.read_csv("results/jarvis_hex_monolayers.csv")
+    JP = pd.read_csv("results/jarvis_pair_screening.csv")
+    jv = json.load(open("results/jarvis_validation.json"))
+    zs = json.load(open("results/zero_shot.json"))["zero_shot_noise1"]
+    zsr = json.load(open("results/zero_shot.json"))["rows"]
+    semi = JP[JP.both_semiconducting]
+    dft_err = max(abs(v["diff_pct"]) for v in jv.values() if isinstance(v, dict) and v.get("diff_pct") is not None)
+    mis_err = max(abs(v["jarvis_pct"] - v["literature_pct"]) for k, v in jv.items() if "mismatch" in k)
     html = open("site/template.html").read()
     subs = {"{{STRAIN_01}}": "0.1%", "{{STRAIN_05}}": "0.5%",
             "{{W0}}": f"{w0:.1f}", "{{W01}}": f"{w01:.1f}",
@@ -83,7 +92,16 @@ if __name__ == "__main__":
             "{{EST}}": f"{cs['hybrid_estimate_pct']:.2f}", "{{HW}}": f"{cs['hybrid_90pct_halfwidth_pct']:.2f}",
             "{{TRUE}}": f"{cs['true_isotropic_process_strain_pct']:.2f}",
             "{{HETERO_SENTENCE}}": het,
-            "{{COV_LO}}": f"{100*min(cov_all):.0f}", "{{COV_HI}}": f"{100*max(cov_all):.0f}"}
+            "{{COV_LO}}": f"{100*min(cov_all):.0f}", "{{COV_HI}}": f"{100*max(cov_all):.0f}",
+            "{{N_HEX}}": f"{len(mono)}", "{{N_PAIRS}}": f"{len(mono)*(len(mono)-1)//2:,}",
+            "{{N_IMG}}": f"{len(JP):,}", "{{N_SEMI}}": f"{len(semi):,}",
+            "{{N_TMD}}": f"{int((JP.both_TMD & JP.both_semiconducting).sum())}",
+            "{{AMP_MIN}}": f"{semi.amplification_x.min():.0f}", "{{AMP_MAX}}": f"{semi.amplification_x.max():.0f}",
+            "{{DFT_ERR}}": f"{dft_err:.1f}", "{{MIS_ERR}}": f"{mis_err:.1f}",
+            "{{ZS_HYB}}": f"{zs['hybrid_strain_mae_mean']:.3f}", "{{ZS_GPA}}": f"{zs['gpa_strain_mae_mean']:.3f}",
+            "{{ZS_COV_LO}}": f"{100*zs['coverage_range'][0]:.0f}", "{{ZS_COV_HI}}": f"{100*zs['coverage_range'][1]:.0f}",
+            "{{ZS_REC_LO}}": f"{100*zs['coverage_recalibrated_range'][0]:.0f}",
+            "{{ZS_REC_HI}}": f"{100*zs['coverage_recalibrated_range'][1]:.0f}"}
     for k, v in subs.items():
         html = html.replace(k, v)
     assert "{{" not in html, "unfilled placeholder"

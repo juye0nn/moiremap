@@ -202,6 +202,23 @@
       <a href="figures/hetero_benchmark.png"><img src="figures/hetero_benchmark.png" alt="Twist and process-strain errors per material pair for GPA and the hybrid model, with interval coverage" loading="lazy"></a>
       <figcaption>Errors at noise 1.0 for each pair, and coverage of the 90% intervals at three noise levels.</figcaption>
     </figure>
+    <div class="col">
+      <h3>Screening a whole materials database</h3>
+      <p>To go beyond hand-picked materials, the pipeline reads the JARVIS-DFT 2D database (331 unique hexagonal monolayers). Of 54,615 possible stacks, 9,109 form a moiré that a standard image can resolve; 1,743 of those pair two semiconductors, including 48 pairs of semiconducting transition-metal dichalcogenides. Their strain amplification ranges from about 6× to 96×.</p>
+      <p>One caution came out of comparing the database with measured lattice constants. DFT shifts each lattice constant by up to 1.3%, which moves predicted mismatches by up to 0.6 percentage points and even flips the sign for MoS<sub>2</sub>/WS<sub>2</sub>. That is as large as the process strain being measured. A database is the right tool for choosing which stacks to build, but measuring process strain needs measured reference constants.</p>
+    </div>
+    <figure class="wide">
+      <a href="figures/jarvis_screening.png"><img src="figures/jarvis_screening.png" alt="Lattice mismatch versus aligned moiré period for thousands of heterobilayers from JARVIS-DFT, and a histogram of strain amplification" loading="lazy"></a>
+      <figcaption>Every hexagonal pair in JARVIS-DFT 2D whose aligned moiré is between 5.5 and 35 nm. Right: strain amplification for the semiconductor/semiconductor pairs.</figcaption>
+    </figure>
+    <div class="col">
+      <h3>Materials the model has never seen</h3>
+      <p>The model was trained on six pairs with lattice constants of 2.46–3.17 Å. Run unchanged on six semiconductor pairs from the database with lattice constants of 3.56–3.80 Å, it still beats GPA on process strain (0.038% against 0.044% mean error at noise 1.0). The error bars do not transfer as well: coverage drops to 69–90%. Because any stack can be simulated, the fix needs no real labels. Recalibrating on 120 simulated images of the new pair brings coverage back to 87–92%.</p>
+    </div>
+    <figure class="wide">
+      <a href="figures/zero_shot.png"><img src="figures/zero_shot.png" alt="Process-strain error and interval coverage on six unseen material pairs" loading="lazy"></a>
+      <figcaption>Unseen pairs from JARVIS-DFT. Left: process-strain error at noise 1.0. Right: interval coverage with the original calibration (open markers) and after recalibrating on simulated images of each pair (filled).</figcaption>
+    </figure>
   </section>
 
   <section>
@@ -238,6 +255,8 @@ python scripts/evaluate.py
 python scripts/hetero_screening.py
 python scripts/train_unet.py --hetero --residual --out results/hetero_res.pt
 python scripts/evaluate_hetero.py
+python scripts/jarvis_screening.py      # downloads JARVIS-DFT 2D from Hugging Face
+python scripts/zero_shot.py
 python scripts/build_site.py</code></pre>
     </div>
   </section>

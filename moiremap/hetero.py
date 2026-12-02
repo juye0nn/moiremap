@@ -47,6 +47,15 @@ def pair_info(p):
             "min_twist": mn, "twist_max": tmax, "aniso_max": min(0.003, 0.15 * d) if mn == 0 else 0.003}
 
 
+def info_from_constants(name, a1_A, a2_A, min_twist=0.0):
+    """Pair dict for any two hexagonal lattices (a1 < a2, in Angstrom)."""
+    d = 1 - a1_A / a2_A
+    tmax = 2.0 if min_twist > 0 else min(2.0, float(np.degrees(np.tan(np.radians(25)) * d)))
+    return {"name": name, "a1_nm": a1_A / 10, "a2_nm": a2_A / 10, "d_nom": d,
+            "min_twist": min_twist, "twist_max": tmax,
+            "aniso_max": min(0.003, 0.15 * d) if min_twist == 0 else 0.003}
+
+
 def process_prior(info):
     """Expected process window: (strain scale, twist scale in rad)."""
     return (max(0.3 * info["d_nom"], info["aniso_max"]), np.radians(info["twist_max"]))

@@ -1,0 +1,56 @@
+{
+ "MoS2": {
+  "jarvis_A": 3.188,
+  "literature_A": 3.166,
+  "diff_pct": 0.69
+ },
+ "WS2": {
+  "jarvis_A": 3.1912,
+  "literature_A": 3.153,
+  "diff_pct": 1.21
+ },
+ "MoSe2": {
+  "jarvis_A": 3.3234,
+  "literature_A": 3.288,
+  "diff_pct": 1.08
+ },
+ "WSe2": {
+  "jarvis_A": 3.3243,
+  "literature_A": 3.282,
+  "diff_pct": 1.29
+ },
+ "graphene": {
+  "jarvis_A": 2.4642,
+  "literature_A": 2.462,
+  "diff_pct": 0.09
+ },
+ "hBN": {
+  "jarvis_A": 2.5104,
+  "literature_A": 2.504,
+  "diff_pct": 0.26
+ },
+ "graphene/hBN mismatch": {
+  "jarvis_pct": 1.87,
+  "literature_pct": 1.71
+ },
+ "MoS2/WSe2 mismatch": {
+  "jarvis_pct": 4.28,
+  "literature_pct": 3.66
+ },
+ "WS2/WSe2 mismatch": {
+  "jarvis_pct": 4.17,
+  "literature_pct": 4.09
+ },
+ "MoS2/MoSe2 mismatch": {
+  "jarvis_pct": 4.25,
+  "literature_pct": 3.85
+ },
+ "WS2/MoSe2 mismatch": {
+  "jarvis_pct": 4.14,
+  "literature_pct": 4.28
+ },
+ "WS2/MoS2 mismatch": {
+  "jarvis_pct": -0.1,
+  "literature_pct": 0.41
+ }
+}
