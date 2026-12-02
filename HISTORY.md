@@ -10,7 +10,7 @@ are for the video journal: the one-line story and what to show.
 
 ---
 
-## Stage 0: Picking a direction (Dec 1, evening)
+## Stage 0: Picking a direction
 
 **Question.** What self-directed project would catch the attention of a 2D-materials lab,
 specifically Yuan Cao's group at Berkeley (twisted/moiré materials, on-chip twist
