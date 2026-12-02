@@ -210,7 +210,7 @@ materials it has never seen. Accuracy holds; honesty about uncertainty needs a f
 
 ---
 
-## Stage 6: What moiré imaging cannot know, and which SHG measurement can (Dec 2, ~01:10)
+## Stage 6: What moiré imaging cannot know, and which SHG measurement can
 
 **Question.** Building on two Cao-lab papers (complex-amplitude SHG of centrosymmetric
 bilayers, arXiv:2601.08830; MEMS-twisted hBN with SHG circular dichroism, Nature 632, 1038),
