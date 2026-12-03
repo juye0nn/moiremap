@@ -42,18 +42,6 @@ def _grid(n=N_PIX, fov=FOV_NM):
     return np.meshgrid(x, x)          # X[i, j] = x_j, Y[i, j] = y_i
 
 
-def _unused_random_field(n, corr_px, rng):
-    """Smooth zero-mean periodic Gaussian random field with unit RMS gradient."""
-    k = np.fft.fftfreq(n) * 2 * np.pi
-    KX, KY = np.meshgrid(k, k)
-    spec = np.exp(-0.5 * (KX**2 + KY**2) * corr_px**2)
-    f = np.fft.ifft2(np.fft.fft2(rng.standard_normal((n, n))) * spec).real
-    fx = np.fft.ifft2(np.fft.fft2(f) * 1j * KX).real
-    fy = np.fft.ifft2(np.fft.fft2(f) * 1j * KY).real
-    s = np.sqrt(np.mean(fx**2 + fy**2)) + 1e-12
-    return f / s, fx / s, fy / s      # value, d/dx, d/dy  (per pixel)
-
-
 def sample_sample(rng, n=N_PIX, fov=FOV_NM, theta_range=(0.95, 1.35),
                   eps_max=0.005, disorder_max_deg=0.1):
     """Draw one 'device': returns displacement u (2,n,n) and ground truth J (2,2,n,n)."""

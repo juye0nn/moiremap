@@ -5,3 +5,4 @@ scikit-learn
 torch
 pandas
 pyarrow
+markdown   # only for scripts/build_site.py

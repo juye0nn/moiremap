@@ -154,15 +154,10 @@ def symmetry_checks():
     out["circular_phase_slope_minus"] = float(np.angle(c2[1, 0] / c1[1, 0]) / 0.1)
     # 4. moire-scale image is identical for relative rotation D and D + 60 deg
     #    (same Bravais lattice => same displacement gradient => same image)
-    from moiremap.simulate import field_from_J0, render
     th_t = np.radians(1.1)
     R = lambda t: np.array([[np.cos(t), -np.sin(t)], [np.sin(t), np.cos(t)]])
     g = 4 * np.pi / (np.sqrt(3) * 0.316) * np.stack(
         [np.cos(np.radians([90, 210, 330])), np.sin(np.radians([90, 210, 330]))], 1)
-    k1 = sorted([tuple(np.round(gi - R(th_t) @ gi, 9)) for gi in np.vstack([g, -g])])
-    k2 = sorted([tuple(np.round(gi - R(th_t + np.pi / 3) @ gi2, 9))
-                 for gi in np.vstack([g, -g]) for gi2 in np.vstack([g, -g])
-                 if np.allclose(R(np.pi / 3) @ gi2, gi) or False])
     # moire wavevectors are differences g - R g' over matched pairs; rotating layer 2 by
     # 60 deg permutes its reciprocal vectors, leaving the set {g - R(D) g} unchanged:
     set_D = {tuple(np.round(gi - R(th_t) @ gi, 9)) for gi in np.vstack([g, -g])}
